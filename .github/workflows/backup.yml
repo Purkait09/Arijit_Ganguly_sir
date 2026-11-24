@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment: production-backup      # protect with required reviewers / secrets scoping
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y postgresql-client-16 age
       - name: Dump, encrypt (age public key) and upload
         env:
