@@ -1,0 +1,60 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-superuser
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: ci-superuser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Dependency audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Create CI databases and throwaway secrets
+        run: |
+          OWNER_PW=$(openssl rand -hex 16); SERVER_PW=$(openssl rand -hex 16)
+          PG_SUPERUSER_CMD="psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q" APP_OWNER_PASSWORD=$OWNER_PW APP_SERVER_PASSWORD=$SERVER_PW bash scripts/dev-db.sh
+          cat > .env.local <<ENV
+          NEXT_PUBLIC_SITE_URL=http://localhost:3000
+          APP_ENV=test
+          DATABASE_URL=postgres://app_server:$SERVER_PW@localhost:5432/ags_dev
+          DATABASE_OWNER_URL=postgres://app_owner:$OWNER_PW@localhost:5432/ags_dev
+          TEST_DATABASE_URL=postgres://app_server:$SERVER_PW@localhost:5432/ags_test
+          TEST_DATABASE_OWNER_URL=postgres://app_owner:$OWNER_PW@localhost:5432/ags_test
+          DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)
+          SERVER_HMAC_KEY=$(openssl rand -base64 32)
+          CRON_SECRET=$(openssl rand -hex 24)
+          EMAIL_PROVIDER=console
+          STORAGE_PROVIDER=local
+          ENV
+      - run: npm run db:migrate
+      - run: MIGRATE_TARGET=test npm run db:migrate
+      - run: npx tsc --noEmit && npx tsc -p tests --noEmit
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: test-results, path: test-results, retention-days: 7 }

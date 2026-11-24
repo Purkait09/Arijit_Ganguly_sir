@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "crons": [{ "path": "/api/cron/retention", "schedule": "30 21 * * *" }],
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.REPLACE_WITH_DOMAIN" }], "destination": "https://REPLACE_WITH_DOMAIN/:path*", "permanent": true }
+  ]
+}

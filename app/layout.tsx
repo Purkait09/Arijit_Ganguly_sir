@@ -1,0 +1,55 @@
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+
+const newsreader = localFont({
+  src: [{ path: './fonts/newsreader-latin-wght-normal.woff2', style: 'normal', weight: '200 800' }],
+  variable: '--font-newsreader',
+  display: 'swap',
+  fallback: ['Iowan Old Style', 'Palatino Linotype', 'Georgia', 'serif'],
+});
+// Italic is used only for accents; it is not preloaded so it never competes with first paint.
+const newsreaderItalic = localFont({
+  src: [{ path: './fonts/newsreader-latin-wght-italic.woff2', style: 'italic', weight: '200 800' }],
+  variable: '--font-newsreader-italic',
+  display: 'swap',
+  preload: false,
+});
+const dmSans = localFont({
+  src: [{ path: './fonts/dm-sans-latin-wght-normal.woff2', style: 'normal', weight: '100 1000' }],
+  variable: '--font-dmsans',
+  // Body text: never re-paint late. On a slow first visit the metric-matched system fallback stays;
+  // the (preloaded) font is used whenever it arrives within the first ~100 ms, and on every later visit.
+  display: 'optional',
+  fallback: ['system-ui', 'Segoe UI', 'sans-serif'],
+});
+
+// Bengali (Noto Sans Bengali, Bengali subset only). Not preloaded: it is fetched only if a page
+// actually contains Bengali text marked with lang="bn".
+const notoBengali = localFont({
+  src: [
+    { path: './fonts/noto-sans-bengali-bengali-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/noto-sans-bengali-bengali-500-normal.woff2', weight: '500', style: 'normal' },
+  ],
+  variable: '--font-noto-bengali',
+  display: 'swap',
+  preload: false,
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  applicationName: 'Arijit Ganguly Sir',
+  formatDetection: { telephone: false },
+  robots: process.env.APP_ENV === 'production' ? undefined : { index: false, follow: false },
+};
+
+export const viewport: Viewport = { themeColor: '#f5f1e8', width: 'device-width', initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmSans.variable} ${notoBengali.variable}`}>
+      <body id="top">{children}</body>
+    </html>
+  );
+}
