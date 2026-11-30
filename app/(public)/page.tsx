@@ -1,6 +1,6 @@
 import { getFaqs, getSite, getTestimonials } from '@/lib/public-data';
 import { pageMetadata } from '@/lib/seo/meta';
-import { Hero } from '@/components/public/Hero';
+import { HeroStage } from '@/components/public/HeroStage';
 import { Experience } from '@/components/public/Experience';
 import { ProgrammesIndex } from '@/components/public/ProgrammesIndex';
 import { Approach } from '@/components/public/Approach';
@@ -19,7 +19,7 @@ export default async function Home() {
   const next = () => String(++n).padStart(2, '0');
   return (
     <>
-      <Hero site={site} />
+      <HeroStage site={site} />
       <Experience years={site.experience.years} headline={site.experience.headline} statement={site.experience.statement} />
       <ProgrammesIndex site={site} n={next()} />
       {site.approachVisible && <Approach site={site} n={next()} />}

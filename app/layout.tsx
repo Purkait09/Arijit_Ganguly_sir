@@ -37,6 +37,18 @@ const notoBengali = localFont({
   preload: false,
 });
 
+// Geist Mono (OFL) for small uppercase labels and metadata. Not preloaded.
+const geistMono = localFont({
+  src: [
+    { path: './fonts/geist-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/geist-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
+  ],
+  variable: '--font-geist-mono',
+  display: 'swap',
+  preload: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   applicationName: 'Arijit Ganguly Sir',
@@ -48,7 +60,7 @@ export const viewport: Viewport = { themeColor: '#f5f1e8', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmSans.variable} ${notoBengali.variable}`}>
+    <html lang="en-IN" className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmSans.variable} ${notoBengali.variable} ${geistMono.variable}`}>
       <body id="top">{children}</body>
     </html>
   );

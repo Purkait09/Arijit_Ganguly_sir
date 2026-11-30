@@ -121,7 +121,7 @@ test('the address is identical in the footer and on the contact page', async ({ 
 
 test('the portrait is the real photograph and loads', async ({ page }) => {
   await page.goto('/');
-  const img = page.locator('.hero .photo img');
+  const img = page.locator('.cover--portrait img');
   await expect(img).toHaveAttribute('alt', 'Arijit Ganguly Sir');
   expect(await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
 });
@@ -130,8 +130,8 @@ test('navigation, hero and closing actions use the approved labels', async ({ pa
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' }).first();
   for (const l of ['Home', 'About', 'Programmes', 'NEET Preparation', 'Teaching Approach', 'Contact']) await expect(nav.getByRole('link', { name: l, exact: true })).toBeVisible();
-  await expect(page.locator('.hero').getByRole('link', { name: 'Explore Academic Programmes' })).toHaveAttribute('href', '/programmes');
-  await expect(page.locator('.hero').getByRole('link', { name: 'Meet Arijit Ganguly Sir' })).toHaveAttribute('href', '/about');
+  await expect(page.locator('.stage').getByRole('link', { name: 'Explore Academic Programmes' })).toHaveAttribute('href', '/programmes');
+  await expect(page.locator('.stage').getByRole('link', { name: 'Meet Arijit Ganguly Sir' })).toHaveAttribute('href', '/about');
   await expect(page.locator('.cta').getByRole('link', { name: 'Contact Arijit Ganguly Sir' })).toHaveAttribute('href', '/contact');
   await expect(page.getByRole('heading', { name: '24 years in the classroom. A commitment to understanding.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Academic guidance across different stages of education.' })).toBeVisible();

@@ -28,12 +28,13 @@ export function Footer({ site }: { site: Site }) {
           {(c.hours || todo) && <p className="ftr-hours"><T v={c.hours} label="Contact hours" todo={todo} /></p>}
         </div>
       </div>
+      <div className="container ftr-mark" aria-hidden="true">Arijit Ganguly Sir</div>
       <div className="container ftr-base">
         <p>© {new Date().getFullYear()} Arijit Ganguly Sir · {id.area || id.city}</p>
         <nav aria-label="Legal">
           <Link className="link-quiet" href="/privacy">Privacy policy</Link>
           <Link className="link-quiet" href="/terms">Terms</Link>
-          <a className="link-quiet" href="#top">Back to top ↑</a>
+          <a className="link-quiet bracket" href="#top">Back to top</a>
         </nav>
       </div>
     </footer>
