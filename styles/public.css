@@ -474,12 +474,29 @@
 @media (max-width: 760px) {
   .stage-row { grid-template-columns: 1fr 1fr; }
   .stage-est, .stage-mid, .stage-region { display: none; }
-  .fan { min-height: 92vw; }
-  .cover { --w: 46vw; transform: translate(-50%, -50%) translateX(calc(var(--pos) * var(--w) * 0.62)) translateY(calc(var(--pos) * var(--pos) * 2.5%)) rotate(calc(var(--pos) * 8deg)); }
-  .cover:hover, .cover:focus-visible { transform: translate(-50%, -50%) translateX(calc(var(--pos) * var(--w) * 0.62)) translateY(calc(var(--pos) * var(--pos) * 2.5%)) rotate(calc(var(--pos) * 8deg)); }
-  .cover--outer { display: none; }
   .stage-screen { min-height: 0; }
+  /* Phones: the fan becomes a horizontal swipe strip with snap points (no JavaScript needed). */
+  .fan {
+    min-height: 0; display: flex; gap: 12px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin-inline: calc(-1 * clamp(16px, 3vw, 48px)); padding: 6px clamp(16px, 3vw, 48px) 14px;
+    scroll-padding-inline: clamp(16px, 3vw, 48px);
+  }
+  .fan::-webkit-scrollbar { display: none; }
+  .cover, .cover:hover, .cover:focus-visible {
+    --w: 64vw;
+    position: relative; left: auto; top: auto; flex: 0 0 var(--w);
+    transform: none; filter: none; z-index: auto;
+    scroll-snap-align: start;
+  }
+  .cover--outer { display: grid; }
+  .cover--portrait { order: -1; }
+  .cover-title { font-size: 1.6rem; }
+  .cover .label { font-size: 10.5px; }
+  .stage .fan-hint { display: block; }
 }
+.fan-hint { display: none; text-align: right; margin-top: -6px; }
 @media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
 
 /* Section labels that sit on paper get the same bracket treatment */

@@ -157,3 +157,24 @@ test('Get Directions opens Google Maps for the written address (no invented coor
   expect(href).not.toMatch(/@\d|ll=|query_place_id/);
   await expect(page.locator('footer').getByRole('link', { name: /Get directions/ })).toHaveAttribute('href', href!);
 });
+
+test('on a phone, all programme cards can be swiped through horizontally', async ({ browser }) => {
+  const { devices } = await import('@playwright/test');
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const fan = page.locator('.fan');
+  const visible = await fan.evaluate((f) => [...f.children].filter((c) => getComputedStyle(c).display !== 'none').length);
+  expect(visible).toBe(5);                                             // portrait + all four programmes
+  expect(await fan.evaluate((f) => f.scrollWidth > f.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); // page itself doesn't scroll sideways
+  const box = (await fan.boundingBox())!;
+  const y = Math.round(box.y + box.height / 2);
+  const cdp = await ctx.newCDPSession(page);
+  const touch = (type: string, x?: number) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] } as never);
+  await touch('touchStart', 330);
+  for (let x = 320; x >= 60; x -= 20) { await touch('touchMove', x); await page.waitForTimeout(16); }
+  await touch('touchEnd');
+  await expect.poll(() => fan.evaluate((f) => f.scrollLeft)).toBeGreaterThan(100);
+  await ctx.close();
+});

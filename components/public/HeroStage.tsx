@@ -45,6 +45,8 @@ export function HeroStage({ site }: { site: Site }) {
           ))}
         </div>
 
+        <p className="fan-hint label" aria-hidden="true">Swipe for programmes →</p>
+
         <div className="stage-copy">
           <h1 id="stage-title">{hero.headline} <em>{hero.headlineAccent}</em></h1>
           <p className="stage-lede">{hero.lede}</p>
