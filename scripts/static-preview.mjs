@@ -154,7 +154,7 @@ ${live.map((p) => `  <url><loc>${publicUrl(p)}</loc><lastmod>${today}</lastmod><
   }
   for (const a of assets) {
     if (a.endsWith('.css')) continue;
-    const path = a === 'apple-icon.png' ? '/apple-icon.png' : `/${a}`;
+    const path = a === 'apple-icon.png' ? '/apple-icon' : `/${a}`;
     const res = await fetchOk(path);
     if (!res) { console.warn('missing asset', a); continue; }
     await mkdir(dirname(join(outDir, a)), { recursive: true });
