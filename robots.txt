@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://purkait09.github.io/Arijit_Ganguly_sir/sitemap.xml
