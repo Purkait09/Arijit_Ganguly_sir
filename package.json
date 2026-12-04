@@ -27,7 +27,7 @@
     "@fontsource-variable/newsreader": "^5.3.0",
     "@node-rs/argon2": "^2.0.2",
     "file-type": "^22.3.0",
-    "markdown-it": "^14.3.3",
+    "markdown-it": "^15.0.3",
     "next": "^16.4.6",
     "otpauth": "9.4",
     "postgres": "3.4",
