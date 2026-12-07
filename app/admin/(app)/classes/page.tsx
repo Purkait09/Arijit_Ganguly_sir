@@ -63,7 +63,7 @@ export default async function Classes() {
             ))}
           </tbody>
         </table>
-        {courses.length === 0 && <p className="empty">No classes yet. Add the classes Sir actually teaches.</p>}
+        {courses.length === 0 && <p className="empty">No classes yet. Add the classes Arijit Ganguly actually teaches.</p>}
       </div>
       {canWrite && (
         <section className="panel mt">

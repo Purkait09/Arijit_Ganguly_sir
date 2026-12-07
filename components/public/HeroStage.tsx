@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { StageClock } from './StageClock';
 import { telHref } from '@/lib/links';
 import type { Site } from '@/lib/public-data';
+import { Split } from './Split';
 
 const TONE: Record<string, string> = { school: 'cover--cream', 'higher-secondary': 'cover--sage', neet: 'cover--terracotta', undergraduate: 'cover--slate' };
 
 /**
  * Homepage opening: a dark framed "stage". The four programmes are set as fanned book-cover
- * cards around Sir's portrait, with small mono labels in the corners. Decorative motion is
+ * cards around Arijit Ganguly's portrait, with small mono labels in the corners. Decorative motion is
  * limited to hover, and disabled for reduced motion.
  */
 export function HeroStage({ site }: { site: Site }) {
@@ -32,7 +33,7 @@ export function HeroStage({ site }: { site: Site }) {
             <div key="portrait" className="cover cover--portrait" style={{ ['--pos' as string]: 0 }} role="listitem">
               {photos.portrait && <Image src={photos.portrait.url} alt={photos.portrait.alt} fill priority quality={70}
                 sizes="(min-width: 900px) 300px, 46vw" />}
-              <span className="cover-cap label">Arijit Ganguly Sir · M.Sc., B.Ed.</span>
+              <span className="cover-cap label">Arijit Ganguly · M.Sc., B.Ed.</span>
             </div>
           ) : f.p && (
             <Link key={f.p.id} href={f.p.id === 'neet' ? '/neet' : `/programmes#${f.p.id}`}
@@ -48,11 +49,11 @@ export function HeroStage({ site }: { site: Site }) {
         <p className="fan-hint label" aria-hidden="true">Swipe for programmes →</p>
 
         <div className="stage-copy">
-          <h1 id="stage-title">{hero.headline} <em>{hero.headlineAccent}</em></h1>
+          <Split as="h1" id="stage-title" parts={[{ text: hero.headline }, { text: hero.headlineAccent, em: true }]} />
           <p className="stage-lede">{hero.lede}</p>
           <div className="btn-row stage-actions">
             <Link className="btn btn-stage" href="/programmes">Explore Academic Programmes</Link>
-            <Link className="link-arrow stage-link" href="/about"><span>Meet Arijit Ganguly Sir</span></Link>
+            <Link className="link-arrow stage-link" href="/about"><span>Meet Arijit Ganguly</span></Link>
           </div>
         </div>
 

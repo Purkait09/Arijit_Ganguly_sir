@@ -36,7 +36,7 @@ export const heroSchema = z.object({
   headline: text(80).default('Understanding first.'),
   headlineAccent: text(80).default('Excellence follows.'),
   lede: text(400).default(
-    'Good teaching begins with a clear understanding of the subject. With 24 years of teaching experience, Arijit Ganguly Sir provides academic guidance across school education, higher secondary studies, NEET preparation and undergraduate programmes.',
+    'Good teaching begins with a clear understanding of the subject. With 24 years of teaching experience, Arijit Ganguly provides academic guidance across school education, higher secondary studies, NEET preparation and undergraduate programmes.',
   ),
 });
 
@@ -55,7 +55,7 @@ export const credentialSchema = z.object({
 
 export const credentialsSchema = z.object({
   headline: text(120).default('An academic background beyond the classroom.'),
-  intro: text(600).default('Arijit Ganguly Sir holds an M.Sc., a B.Ed. from BSAEU (formerly WBUTTEPA) and a postgraduate diploma in Software Engineering from Jadavpur University. He has also worked as a Research Assistant at NICED, under the Indian Council of Medical Research.'),
+  intro: text(600).default('Arijit Ganguly holds an M.Sc., a B.Ed. from BSAEU (formerly WBUTTEPA) and a postgraduate diploma in Software Engineering from Jadavpur University. He has also worked as a Research Assistant at NICED, under the Indian Council of Medical Research.'),
   items: z.array(credentialSchema).max(12).prefault([
     { title: 'M.Sc.', detail: 'Master of Science' },
     { title: 'B.Ed.', detail: 'Bachelor of Education', institution: 'BSAEU (formerly WBUTTEPA)' },
@@ -74,7 +74,7 @@ export const credentialsSchema = z.object({
 
 export const aboutSchema = z.object({
   introduction: text(800).default(
-    'With 24 years of teaching experience, Arijit Ganguly Sir brings together an academic background in science, teacher education and software engineering.',
+    'With 24 years of teaching experience, Arijit Ganguly brings together an academic background in science, teacher education and software engineering.',
   ),
   subjectsTaught: opt(300),
   biography: opt(3000),
@@ -113,7 +113,7 @@ const programmeSchema = z.object({
 
 export const programmesSchema = z.object({
   headline: text(120).default('Academic guidance across different stages of education.'),
-  intro: text(400).default('From foundational school subjects to higher secondary Biology, NEET preparation and undergraduate Computer Science, explore the academic programmes offered by Arijit Ganguly Sir.'),
+  intro: text(400).default('From foundational school subjects to higher secondary Biology, NEET preparation and undergraduate Computer Science, explore the academic programmes offered by Arijit Ganguly.'),
   pageHeadline: text(120).default('Find the right academic programme.'),
   pageIntro: text(500).default('Academic requirements change as students move through school, prepare for competitive examinations and enter higher education. The programmes here cover each of those stages.'),
   items: z.array(programmeSchema).length(4).prefault([

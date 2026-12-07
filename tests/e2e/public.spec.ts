@@ -82,12 +82,60 @@ test('the old /classes address redirects permanently to /programmes', async ({ r
   expect(res.headers()['location']).toMatch(/\/programmes$/);
 });
 
-test('the homepage features all four programmes, with NEET and undergraduate as their own subsections', async ({ page }) => {
+test('the homepage features all four programmes, each with its subjects and an enquiry link', async ({ page }) => {
   await page.goto('/');
-  for (const t of ['Classes VI – X', 'Classes XI – XII', 'NEET Preparation', 'Undergraduate Education']) await expect(page.locator('.prog').getByText(t, { exact: true }).first()).toBeVisible();
-  await expect(page.locator('.prog-neet')).toContainText('National Eligibility cum Entrance Test');
-  await expect(page.locator('.prog-ug')).toContainText('B.Tech. · B.Sc. · BCA · Computer Science');
-  await expect(page.locator('.prog-neet').getByRole('link', { name: 'NEET enquiry' })).toHaveAttribute('href', /wa\.me\/918583828715/);
+  const sec = page.locator('.pscroll');
+  for (const t of ['Classes VI – X', 'Classes XI – XII', 'NEET Preparation', 'Undergraduate Education']) await expect(sec.getByRole('link', { name: t, exact: true })).toBeVisible();
+  await expect(sec.locator('.pscroll-item[data-i="2"]')).toContainText('National Eligibility cum Entrance Test');
+  await expect(sec.locator('.pscroll-item[data-i="3"]')).toContainText('Computer Science');
+  await expect(sec.locator('.pscroll-item[data-i="2"] a', { hasText: 'NEET enquiry' })).toHaveAttribute('href', /wa\.me\/918583828715/);
+});
+
+for (const vp of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'tablet', width: 768, height: 1024 }, { name: 'phone', width: 390, height: 844 }, { name: 'small phone', width: 375, height: 667 }]) {
+  test(`programme index follows the scroll on ${vp.name}`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    await page.goto('/');
+    const sec = page.locator('.pscroll');
+    const track = sec.locator('.pscroll-track');
+    const active = () => sec.locator('.pscroll-item.is-active').getAttribute('data-i');
+    const top = await track.evaluate((t) => t.getBoundingClientRect().top + scrollY);
+    const span = await track.evaluate((t) => t.offsetHeight - t.querySelector<HTMLElement>('.pscroll-pin')!.offsetHeight);
+    const hdr = await sec.locator('.pscroll-pin').evaluate((p) => parseFloat(getComputedStyle(p).top));
+    for (const [i, f] of [[0, 0.1], [1, 0.35], [2, 0.6], [3, 0.9]] as const) {
+      await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), Math.round(top - hdr + span * f));
+      await expect.poll(active).toBe(String(i));
+      const item = sec.locator(`.pscroll-item[data-i="${i}"]`);
+      await expect(item.locator('.pscroll-panel')).toBeVisible();
+      await expect(item.locator('.pscroll-title')).toBeInViewport();
+      const first = (await sec.locator('.pscroll-title').first().boundingBox())!;
+      expect(first.y, 'list starts below the sticky header').toBeGreaterThanOrEqual(hdr - 1);
+      await expect(item.locator('.pscroll-panel .btn')).toBeInViewport({ ratio: 1 }); // enquiry button fully on screen
+      await expect.poll(() => sec.locator('.pscroll-panel:visible').count()).toBe(1); // the previous panel finishes fading out
+      const btn = (await item.locator('.pscroll-panel .btn').boundingBox())!;
+      const bar = await page.locator('.mbar').evaluate((b) => (getComputedStyle(b).display === 'none' ? innerHeight : b.getBoundingClientRect().top)).catch(() => vp.height);
+      expect(btn.y + btn.height, 'enquiry button clear of the fixed bottom bar').toBeLessThanOrEqual(bar);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+test('with reduced motion, every heading and every programme detail shows without animation', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.classList.contains('motion'))).toBe(false);
+  await expect(page.locator('.pscroll-panel')).toHaveCount(4);
+  for (const p of await page.locator('.pscroll-panel').all()) await expect(p).toBeVisible();
+  expect(await page.locator('.lsplit .sc').first().evaluate((c) => getComputedStyle(c).opacity)).toBe('1');
+  await ctx.close();
+});
+
+test('headings keep their full text for screen readers and search engines', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Understanding first. Excellence follows.' })).toBeVisible();
+  await expect(page.locator('h1')).toHaveText('Understanding first. Excellence follows.');
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator('.ftr-mark .sc').last().evaluate((c) => getComputedStyle(c).opacity)).toBe('1');
 });
 
 test('programmes page separates school, NEET and undergraduate and publishes no unconfirmed details', async ({ page }) => {
@@ -122,7 +170,7 @@ test('the address is identical in the footer and on the contact page', async ({ 
 test('the portrait is the real photograph and loads', async ({ page }) => {
   await page.goto('/');
   const img = page.locator('.cover--portrait img');
-  await expect(img).toHaveAttribute('alt', 'Arijit Ganguly Sir');
+  await expect(img).toHaveAttribute('alt', 'Arijit Ganguly');
   expect(await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
 });
 
@@ -131,15 +179,15 @@ test('navigation, hero and closing actions use the approved labels', async ({ pa
   const nav = page.getByRole('navigation', { name: 'Main' }).first();
   for (const l of ['Home', 'About', 'Programmes', 'NEET Preparation', 'Teaching Approach', 'Contact']) await expect(nav.getByRole('link', { name: l, exact: true })).toBeVisible();
   await expect(page.locator('.stage').getByRole('link', { name: 'Explore Academic Programmes' })).toHaveAttribute('href', '/programmes');
-  await expect(page.locator('.stage').getByRole('link', { name: 'Meet Arijit Ganguly Sir' })).toHaveAttribute('href', '/about');
-  await expect(page.locator('.cta').getByRole('link', { name: 'Contact Arijit Ganguly Sir' })).toHaveAttribute('href', '/contact');
+  await expect(page.locator('.stage').getByRole('link', { name: 'Meet Arijit Ganguly' })).toHaveAttribute('href', '/about');
+  await expect(page.locator('.cta').getByRole('link', { name: 'Contact Arijit Ganguly' })).toHaveAttribute('href', '/contact');
   await expect(page.getByRole('heading', { name: '24 years in the classroom. A commitment to understanding.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Academic guidance across different stages of education.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'An academic background beyond the classroom.' })).toBeVisible();
 });
 
 test('inner pages show a breadcrumb trail that matches the BreadcrumbList data', async ({ page }) => {
-  for (const [path, name] of [['/about', 'About Sir'], ['/programmes', 'Academic Programmes'], ['/neet', 'NEET Preparation'], ['/contact', 'Contact & Admissions'], ['/faq', 'FAQs']]) {
+  for (const [path, name] of [['/about', 'About'], ['/programmes', 'Academic Programmes'], ['/neet', 'NEET Preparation'], ['/contact', 'Contact & Admissions'], ['/faq', 'FAQs']]) {
     await page.goto(path);
     const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
     await expect(crumbs.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
@@ -158,9 +206,9 @@ test('Get Directions opens Google Maps for the written address (no invented coor
   await expect(page.locator('footer').getByRole('link', { name: /Get directions/ })).toHaveAttribute('href', href!);
 });
 
-test('on a phone, all programme cards can be swiped through horizontally', async ({ browser }) => {
+for (const device of ['iPhone 13', 'iPad Mini']) test(`on ${device}, all programme cards can be swiped through horizontally`, async ({ browser }) => {
   const { devices } = await import('@playwright/test');
-  const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  const ctx = await browser.newContext({ ...devices[device] });
   const page = await ctx.newPage();
   await page.goto('/');
   const fan = page.locator('.fan');
@@ -173,7 +221,7 @@ test('on a phone, all programme cards can be swiped through horizontally', async
   const cdp = await ctx.newCDPSession(page);
   const touch = (type: string, x?: number) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] } as never);
   await touch('touchStart', 330);
-  for (let x = 320; x >= 60; x -= 20) { await touch('touchMove', x); await page.waitForTimeout(16); }
+  for (let x = 320; x >= 40; x -= 20) { await touch('touchMove', x); await page.waitForTimeout(16); }
   await touch('touchEnd');
   await expect.poll(() => fan.evaluate((f) => f.scrollLeft)).toBeGreaterThan(100);
   await ctx.close();

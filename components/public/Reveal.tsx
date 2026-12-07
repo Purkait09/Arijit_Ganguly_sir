@@ -2,21 +2,17 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-/** One gentle fade-in for [data-reveal] sections; skipped entirely for reduced motion. */
+declare global { interface Window { __motion?: { scan: () => void } } }
+
+/**
+ * Scroll motion lives in /motion.js (plain JavaScript, so the static export runs it too). After a
+ * client-side navigation, ask it to pick up the new page's headings and sections.
+ */
 export function Reveal() {
   const path = usePathname();
   useEffect(() => {
     document.documentElement.classList.add('js');
-    const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    window.__motion?.scan();
   }, [path]);
   return null;
 }

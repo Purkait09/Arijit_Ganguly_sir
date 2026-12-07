@@ -13,7 +13,7 @@ function Fields({ f }: { f?: Faq }) {
     <>
       {f && <input type="hidden" name="id" value={f.id} />}
       <div className="fld"><label htmlFor={`q-${k}`}>Question</label><input id={`q-${k}`} name="question" defaultValue={f?.question} required maxLength={300} /></div>
-      <div className="fld"><label htmlFor={`a-${k}`}>Answer</label><textarea id={`a-${k}`} name="answer" defaultValue={f?.answer} required maxLength={3000} /><span className="hint">Publish only answers Sir has confirmed.</span></div>
+      <div className="fld"><label htmlFor={`a-${k}`}>Answer</label><textarea id={`a-${k}`} name="answer" defaultValue={f?.answer} required maxLength={3000} /><span className="hint">Publish only answers Arijit Ganguly has confirmed.</span></div>
       <div className="row"><div className="fld"><label htmlFor={`o-${k}`}>Order</label><input id={`o-${k}`} type="number" name="sort_order" min={0} max={999} defaultValue={f?.sort_order ?? 0} /></div></div>
       <label className="chk"><input type="checkbox" name="published" defaultChecked={f?.published} />Published</label>
       <label className="chk"><input type="checkbox" name="show_on_home" defaultChecked={f?.show_on_home} />Also show on the homepage</label>

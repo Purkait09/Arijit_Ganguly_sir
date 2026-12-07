@@ -42,7 +42,7 @@ export function EnquiryForm({ programmes, whatsapp }: { programmes: { id: string
       <div className="confirm" ref={statusRef} tabIndex={-1} role="status">
         <h2>Thank you — your enquiry has been received.</h2>
         {state.reference && <p className="ref">{state.reference}</p>}
-        <p>Please keep this reference. Sir will reply on the number you provided with the classes and batch timings that are available.</p>
+        <p>Please keep this reference. He will reply on the number you provided with the classes and batch timings that are available.</p>
       </div>
     );
   }

@@ -7,8 +7,8 @@
  *   Hosted static site (e.g. GitHub Pages), with correct canonical/OG/sitemap URLs:
  *     node scripts/static-preview.mjs http://localhost:3300 ./site --site-url=https://user.github.io/repo
  *
- * Output: HTML + CSS + fonts + images with relative links. JavaScript is removed — the site is
- * built to work without it. The enquiry form (which needs the real server) is replaced by
+ * Output: HTML + CSS + fonts + images with relative links. The React runtime is removed — the site
+ * is built to work without it; only the small standalone motion script (public/motion.js) is kept. The enquiry form (which needs the real server) is replaced by
  * WhatsApp / Call / Directions actions.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -47,9 +47,9 @@ const publicUrl = (path = '/', hash = '') => `${siteUrl}${path === '/' || path =
 
 const ENQUIRY_BLOCK = `<div class="confirm enquiry-static">
   <h2>Send your enquiry</h2>
-  <p>Message Arijit Ganguly Sir on WhatsApp or call with the student’s class or course and subject. He will reply with the batches and timings that are available.</p>
+  <p>Message Arijit Ganguly on WhatsApp or call with the student’s class or course and subject. He will reply with the batches and timings that are available.</p>
   <div class="btn-row" style="margin-top:1rem">
-    <a class="btn" href="https://wa.me/918583828715?text=${encodeURIComponent('Hello Sir, I would like to enquire about tuition classes. Could you please share the available classes, batches and timings?')}" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+    <a class="btn" href="https://wa.me/918583828715?text=${encodeURIComponent('Hello, I would like to enquire about tuition classes. Could you please share the available classes, batches and timings?')}" target="_blank" rel="noopener">WhatsApp Enquiry</a>
     <a class="btn btn-outline" href="tel:+918583828715">Call +91 85838 28715</a>
   </div>
 </div>`;
@@ -71,12 +71,14 @@ async function saveOgImages(html, file) {
 }
 
 function rewrite(html, file, livePages) {
-  html = html.replace(/<script\b([^>]*)>[\s\S]*?<\/script>/gi, (m, attrs) => (/type="application\/ld\+json"/.test(attrs) ? m : ''));
+  // Drop the React runtime; keep structured data and the small motion scripts (data-static-keep).
+  html = html.replace(/<script\b([^>]*)>[\s\S]*?<\/script>/gi, (m, attrs) =>
+    (/type="application\/ld\+json"|data-static-keep/.test(attrs) ? m.replace(/\sdata-static-keep="[^"]*"/, '') : ''));
   html = html.replace(/<link\b[^>]*as="script"[^>]*\/?>/gi, '');
   if (!hosted) html = html.replace(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*\/?>/gi, ''); // fail on file://
 
   // Static assets → relative paths.
-  html = html.replace(/(["'(])\/(_next\/static\/[^"')\s]+|images\/[^"')\s]+|icon\.svg[^"')\s]*|apple-icon[^"')\s]*|media\/[^"')\s]+)/g, (_m, q, p) => {
+  html = html.replace(/(["'(])\/(_next\/static\/[^"')\s]+|images\/[^"')\s]+|icon\.svg[^"')\s]*|apple-icon[^"')\s]*|media\/[^"')\s]+|motion\.js[^"')\s]*)/g, (_m, q, p) => {
     let clean = p.split('?')[0].replace(/\\+$/, '');
     if (clean.startsWith('apple-icon') && !clean.endsWith('.png')) clean = 'apple-icon.png';
     assets.add(clean);

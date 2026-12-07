@@ -11,7 +11,7 @@ export function siteGraph(site: Site) {
   const org: Record<string, unknown> = {
     '@type': hasAddress ? ['EducationalOrganization', 'LocalBusiness'] : 'EducationalOrganization',
     '@id': url('/#organization'),
-    name: site.identity.centreName ?? 'Arijit Ganguly Sir — Academic Tuition',
+    name: site.identity.centreName ?? 'Arijit Ganguly — Academic Tuition',
     url: url('/'),
   };
   if (c.phone) org.telephone = c.phone.replace(/[^\d+]/g, '');
@@ -55,7 +55,7 @@ export function siteGraph(site: Site) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': url('/#website'), url: url('/'), name: 'Arijit Ganguly Sir', inLanguage: 'en-IN', publisher: { '@id': url('/#organization') } },
+      { '@type': 'WebSite', '@id': url('/#website'), url: url('/'), name: 'Arijit Ganguly', inLanguage: 'en-IN', publisher: { '@id': url('/#organization') } },
       org,
       person,
     ],

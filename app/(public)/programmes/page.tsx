@@ -7,6 +7,7 @@ import { SectionMarker } from '@/components/public/SectionMarker';
 import { BatchTable } from '@/components/public/BatchTable';
 import { EnquiryCTA } from '@/components/public/EnquiryCTA';
 import { Icon } from '@/components/public/Icon';
+import { Split } from '@/components/public/Split';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('classes', '/programmes');
@@ -32,7 +33,7 @@ export default async function Programmes() {
       <section className="page-head">
         <div className="container">
           <SectionMarker label="Academic programmes" />
-          <h1>{site.programmes.pageHeadline}</h1>
+          <Split as="h1" text={site.programmes.pageHeadline} />
           <p className="lede">{site.programmes.pageIntro}</p>
           <ol className="jump" aria-label="Programmes on this page">
             {items.map((p, i) => <li key={p.id}><a href={p.id === 'neet' ? '#neet' : `#${p.id}`}><span className="prog-n">0{i + 1}</span>{p.title}</a></li>)}
@@ -107,7 +108,7 @@ export default async function Programmes() {
         </section>
       )}
 
-      <EnquiryCTA site={site} title="Not sure which programme fits?" body="Send the student’s class or course and subject, and Sir will advise on the right batch." />
+      <EnquiryCTA site={site} title="Not sure which programme fits?" body="Send the student’s class or course and subject, and he will advise on the right batch." />
     </>
   );
 }

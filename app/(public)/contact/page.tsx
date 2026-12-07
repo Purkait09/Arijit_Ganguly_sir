@@ -9,6 +9,7 @@ import { T } from '@/components/public/T';
 import { Address } from '@/components/public/Address';
 import { directionsHref, telHref } from '@/lib/links';
 import { Icon } from '@/components/public/Icon';
+import { Split } from '@/components/public/Split';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('contact', '/contact');
@@ -24,8 +25,8 @@ export default async function Contact() {
       <section className="page-head">
         <div className="container">
           <SectionMarker n="01" label="Contact & admissions" />
-          <h1>Get in touch.</h1>
-          <p className="lede">For enquiries about classes, subjects, NEET preparation and undergraduate tuition, contact Arijit Ganguly Sir using the details below.</p>
+          <Split as="h1" text="Get in touch." />
+          <p className="lede">For enquiries about classes, subjects, NEET preparation and undergraduate tuition, contact Arijit Ganguly using the details below.</p>
         </div>
       </section>
       <section className="contact-body" id="enquiry">

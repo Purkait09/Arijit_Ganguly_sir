@@ -13,12 +13,12 @@ export default async function Media() {
     select id, storage_key, alt, width, height, bytes, created_at from media order by created_at desc`);
   return (
     <>
-      <PageHead title="Photographs" sub="Real photographs of Sir, the classroom and teaching materials only. Uploads are checked, resized and stripped of location data." />
+      <PageHead title="Photographs" sub="Real photographs of Arijit Ganguly, the classroom and teaching materials only. Uploads are checked, resized and stripped of location data." />
       <section className="panel">
         <h2>Upload a photograph</h2>
         <ActionForm action={uploadMedia} submit="Upload" resetOnOk>
           <div className="fld"><label htmlFor="file">Image (JPEG, PNG, WebP or AVIF, up to 10 MB)</label><input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required /></div>
-          <div className="fld"><label htmlFor="alt">Description (alt text)</label><input id="alt" name="alt" maxLength={300} required placeholder="Arijit Sir explaining a problem on the board" /><span className="hint">Describe what the photograph shows. Do not name students without consent.</span></div>
+          <div className="fld"><label htmlFor="alt">Description (alt text)</label><input id="alt" name="alt" maxLength={300} required placeholder="Arijit Ganguly explaining a problem on the board" /><span className="hint">Describe what the photograph shows. Do not name students without consent.</span></div>
           <p className="hint">Only upload photographs you have the right to use. Get written consent before uploading any photograph in which a student can be identified.</p>
         </ActionForm>
       </section>

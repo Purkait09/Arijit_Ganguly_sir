@@ -1,6 +1,6 @@
 import { ogCard, ogSize } from '@/lib/og/card';
 
-export const alt = 'Arijit Ganguly Sir — Understand the idea, then practise it.';
+export const alt = 'Arijit Ganguly — Understand the idea, then practise it.';
 export const size = ogSize;
 export const contentType = 'image/png';
 

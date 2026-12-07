@@ -1,6 +1,6 @@
 import { ogCard, ogSize } from '@/lib/og/card';
 
-export const alt = 'Arijit Ganguly Sir — Privacy policy';
+export const alt = 'Arijit Ganguly — Privacy policy';
 export const size = ogSize;
 export const contentType = 'image/png';
 

@@ -28,9 +28,9 @@ export function Footer({ site }: { site: Site }) {
           {(c.hours || todo) && <p className="ftr-hours"><T v={c.hours} label="Contact hours" todo={todo} /></p>}
         </div>
       </div>
-      <div className="container ftr-mark" aria-hidden="true">Arijit Ganguly Sir</div>
+      <div className="container ftr-mark" aria-hidden="true" data-split>{[...'Arijit Ganguly'].map((c, i) => <span className="sc" key={i} style={{ ['--i' as string]: i }}>{c === ' ' ? '\u00a0' : c}</span>)}</div>
       <div className="container ftr-base">
-        <p>© {new Date().getFullYear()} Arijit Ganguly Sir · {id.area || id.city}</p>
+        <p>© {new Date().getFullYear()} Arijit Ganguly · {id.area || id.city}</p>
         <nav aria-label="Legal">
           <Link className="link-quiet" href="/privacy">Privacy policy</Link>
           <Link className="link-quiet" href="/terms">Terms</Link>

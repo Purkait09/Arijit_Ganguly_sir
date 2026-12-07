@@ -85,7 +85,7 @@ export const getNotes = cache(() =>
     select slug, title, summary, published_at from notes_articles where status = 'published' order by published_at desc`));
 
 /** Bundled genuine portrait (cropped, metadata removed); a CMS upload replaces it. */
-export const DEFAULT_PORTRAIT: PublicMedia = { url: '/images/arijit-ganguly-portrait.webp', width: 853, height: 1066, alt: 'Arijit Ganguly Sir' };
+export const DEFAULT_PORTRAIT: PublicMedia = { url: '/images/arijit-ganguly-portrait.webp', width: 853, height: 1066, alt: 'Arijit Ganguly' };
 
 /** Maps programme content ids to the course.programme values staff assign in Admin → Classes. */
 export const PROGRAMME_KEY: Record<string, string> = { school: 'school', 'higher-secondary': 'higher_secondary', neet: 'neet', undergraduate: 'undergraduate' };

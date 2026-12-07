@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Header } from '@/components/public/Header';
 import { NAV } from '@/lib/nav';
 
-export const metadata = { title: 'Page not found · Arijit Ganguly Sir', robots: { index: false } };
+export const metadata = { title: 'Page not found · Arijit Ganguly', robots: { index: false } };
 
 export default function NotFound() {
   return (

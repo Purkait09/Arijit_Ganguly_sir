@@ -3,6 +3,7 @@ import { getSite } from '@/lib/public-data';
 import { pageMetadata } from '@/lib/seo/meta';
 import { Crumbs } from '@/components/public/Crumbs';
 import { SectionMarker } from '@/components/public/SectionMarker';
+import { Split } from '@/components/public/Split';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('terms', '/terms');
@@ -14,18 +15,18 @@ export default async function Terms() {
       <Crumbs items={[{ name: 'Terms and Conditions', path: '/terms' }]} />
       <div className="container">
         <SectionMarker label="Terms" />
-        <h1>Terms and conditions</h1>
+        <Split as="h1" text="Terms and conditions" />
         {!site.settings.legalReviewed && site.todo && <p className="draft-banner"><span className="todo">Draft — to be reviewed by a legal adviser before launch</span></p>}
         <div className="prose">
           <h2>About this website</h2>
           <p>
-            This website gives information about tuition classes taught by Arijit Ganguly Sir and lets parents and students send
+            This website gives information about tuition classes taught by Arijit Ganguly and lets parents and students send
             enquiries. Class details, schedules and availability can change; please confirm them directly before making plans.
           </p>
           <h2>Enquiries are not bookings</h2>
           <p>
             Sending an enquiry does not reserve a place in a batch. Admission, fees, schedules and any refund arrangements are agreed
-            directly with Sir at the time of admission.
+            directly with Arijit Ganguly at the time of admission.
           </p>
           <h2>Accuracy</h2>
           <p>

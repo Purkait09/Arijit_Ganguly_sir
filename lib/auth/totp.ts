@@ -1,7 +1,7 @@
 import 'server-only';
 import { Secret, TOTP } from 'otpauth';
 
-const ISSUER = 'Arijit Ganguly Sir · Admin';
+const ISSUER = 'Arijit Ganguly · Admin';
 const PERIOD = 30;
 
 export function newTotpSecret(): string {

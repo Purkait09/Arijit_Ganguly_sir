@@ -44,7 +44,7 @@ export const FIELDS: Record<ContentKey, { help: string; preview?: string; fields
       { name: 'note', label: 'Context note (optional)', type: 'textarea', max: 400 },
     ] },
   ] },
-  'about.main': { help: 'Biography and philosophy — ideally in Sir’s own words.', preview: '/about', fields: [
+  'about.main': { help: 'Biography and philosophy — ideally in his own words.', preview: '/about', fields: [
     { name: 'introduction', label: 'Introduction', type: 'textarea', max: 800 },
     { name: 'subjectsTaught', label: 'Subjects taught (one sentence)', type: 'text', max: 300 },
     { name: 'biography', label: 'Biography', type: 'textarea', max: 3000 },
@@ -67,8 +67,8 @@ export const FIELDS: Record<ContentKey, { help: string; preview?: string; fields
       { name: 'pending', label: 'Still to be confirmed (shown only outside production)', type: 'text', max: 200 },
     ] },
   ] },
-  'approach.main': { help: 'Publish as Sir’s method only after he confirms it describes how he actually teaches.', preview: '/teaching-approach', fields: [
-    { name: 'confirmedBySir', label: 'Sir has confirmed this describes his teaching', type: 'checkbox' },
+  'approach.main': { help: 'Publish as Arijit Ganguly’s method only after he confirms it describes how he actually teaches.', preview: '/teaching-approach', fields: [
+    { name: 'confirmedBySir', label: 'Arijit Ganguly has confirmed this describes his teaching', type: 'checkbox' },
     { name: 'intro', label: 'Introduction', type: 'textarea', max: 400 },
     { name: 'steps', label: 'Steps', type: 'list', max: 8, of: [
       { name: 'title', label: 'Title', type: 'text', max: 80 },
@@ -77,9 +77,9 @@ export const FIELDS: Record<ContentKey, { help: string; preview?: string; fields
     ] },
   ] },
   'site.photos': { help: 'Real photographs only — no stock or AI-generated images. Upload them under Photographs first.', preview: '/', fields: [
-    { name: 'portrait', label: 'Professional portrait of Sir', type: 'media' },
+    { name: 'portrait', label: 'Professional portrait of Arijit Ganguly', type: 'media' },
     { name: 'classroom', label: 'Teaching environment', type: 'media' },
-    { name: 'explaining', label: 'Sir explaining a concept', type: 'media' },
+    { name: 'explaining', label: 'Arijit Ganguly explaining a concept', type: 'media' },
     { name: 'notes', label: 'Handwritten notes', type: 'media' },
     { name: 'materials', label: 'Books and materials', type: 'media' },
     { name: 'exterior', label: 'Centre exterior', type: 'media' },

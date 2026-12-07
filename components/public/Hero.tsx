@@ -19,10 +19,10 @@ export function Hero({ site }: { site: Site }) {
           </p>
           <div className="btn-row actions">
             <Link className="btn" href="/programmes">Explore Academic Programmes</Link>
-            <Link className="link-arrow" href="/about"><span>Meet Arijit Ganguly Sir</span></Link>
+            <Link className="link-arrow" href="/about"><span>Meet Arijit Ganguly</span></Link>
           </div>
         </div>
-        <Photo media={photos.portrait} placeholder="Professional portrait of Arijit Sir, in a teaching setting"
+        <Photo media={photos.portrait} placeholder="Professional portrait of Arijit Ganguly, in a teaching setting"
                caption="Arijit Ganguly — M.Sc., B.Ed." monogram priority todo={todo} sizes="(min-width: 1200px) 400px, (min-width: 900px) 34vw, 90vw" />
       </div>
     </section>

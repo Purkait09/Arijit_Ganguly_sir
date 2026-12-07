@@ -6,6 +6,7 @@ import { SectionMarker } from '@/components/public/SectionMarker';
 import { Credentials } from '@/components/public/Credentials';
 import { EnquiryCTA } from '@/components/public/EnquiryCTA';
 import { T, Todo } from '@/components/public/T';
+import { Split } from '@/components/public/Split';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('about', '/about');
@@ -15,17 +16,17 @@ export default async function About() {
   const { about, todo, photos, experience, credentials } = site;
   return (
     <>
-      <Crumbs items={[{ name: 'About Sir', path: '/about' }]} />
+      <Crumbs items={[{ name: 'About', path: '/about' }]} />
       <section className="about-intro" id="person">
         <div className="container about-grid">
-          <Photo media={photos.portrait} placeholder="Portrait of Arijit Sir" caption="Arijit Ganguly" monogram priority todo={todo} sizes="(min-width: 1200px) 420px, (min-width: 900px) 36vw, 90vw" />
+          <Photo media={photos.portrait} placeholder="Portrait of Arijit Ganguly" caption="Arijit Ganguly" monogram priority todo={todo} sizes="(min-width: 1200px) 420px, (min-width: 900px) 36vw, 90vw" />
           <div>
-            <SectionMarker n="01" label="About Sir" />
-            <h1>Meet Arijit Ganguly Sir</h1>
+            <SectionMarker n="01" label="About" />
+            <Split as="h1" text="Meet Arijit Ganguly" />
             <p className="about-role">Teacher · {experience.years} years of experience</p>
             <p className="lede">{about.introduction}</p>
-            <p className="sub"><T v={about.subjectsTaught} label="Subjects Sir teaches, in one sentence" todo={todo} /></p>
-            <div className="bio prose"><p><T v={about.biography} label="Short biography in Sir’s own words" todo={todo} /></p></div>
+            <p className="sub"><T v={about.subjectsTaught} label="Subjects he teaches, in one sentence" todo={todo} /></p>
+            <div className="bio prose"><p><T v={about.biography} label="Short biography in his own words" todo={todo} /></p></div>
           </div>
         </div>
       </section>
@@ -40,7 +41,7 @@ export default async function About() {
           </div>
           <div className="prose" data-reveal>
             <p className="lede">
-              Alongside his teaching background, Arijit Sir has worked as a Research Assistant at NICED, the National
+              Alongside his teaching background, Arijit Ganguly has worked as a Research Assistant at NICED, the National
               Institute of Cholera and Enteric Diseases in Kolkata — a research institute of the Indian Council of Medical Research.
             </p>
             {credentials.nicedRole ? <p>{credentials.nicedRole}</p> : <p><Todo show={todo} label="Role, area of research and dates at NICED" /></p>}
@@ -72,8 +73,8 @@ export default async function About() {
               <h2>On learning</h2>
             </div>
             <div data-reveal>
-              <blockquote className="philosophy"><T v={about.philosophy} label="A short paragraph on learning and examinations, in Sir’s own words" todo={todo} /></blockquote>
-              <Photo media={photos.explaining} ratio="3-2" placeholder="Photograph of Sir explaining a concept" todo={todo} sizes="(min-width: 900px) 55vw, 100vw" />
+              <blockquote className="philosophy"><T v={about.philosophy} label="A short paragraph on learning and examinations, in his own words" todo={todo} /></blockquote>
+              <Photo media={photos.explaining} ratio="3-2" placeholder="Photograph of Arijit Ganguly explaining a concept" todo={todo} sizes="(min-width: 900px) 55vw, 100vw" />
             </div>
           </div>
         </section>

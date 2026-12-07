@@ -25,7 +25,7 @@ export async function inviteUser(_p: ActionState, fd: FormData): Promise<ActionS
     const token = await issueToken(tx, u!.id, 'invite');
     await audit({ actorId: user.userId, action: 'user.invited', targetType: 'user', targetId: u!.id, ipHash: ip, meta: { role: d.role } }, tx);
     await sendEmail(d.email, 'You have been invited to the admin panel',
-      `${user.name} has invited you to help manage the Arijit Ganguly Sir website as ${d.role}.\n\nCreate your password within 48 hours:\n${siteUrl(`/admin/accept-invite?token=${token}`)}\n\nYou will then set up two-step verification with an authenticator app.\n`);
+      `${user.name} has invited you to help manage the Arijit Ganguly website as ${d.role}.\n\nCreate your password within 48 hours:\n${siteUrl(`/admin/accept-invite?token=${token}`)}\n\nYou will then set up two-step verification with an authenticator app.\n`);
     revalidatePath('/admin/users');
     return { ok: true, message: `Invitation sent to ${d.email}.` };
   });

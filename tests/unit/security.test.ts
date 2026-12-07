@@ -107,7 +107,7 @@ describe('TOTP', () => {
 });
 
 describe('publication rules', () => {
-  it('teaching approach is hidden on the live site until Sir approves it', () => {
+  it('teaching approach is hidden on the live site until Arijit Ganguly approves it', () => {
     expect(showApproach(false, true)).toBe(false);
     expect(showApproach(true, true)).toBe(true);
     expect(showApproach(false, false)).toBe(true); // visible in dev/staging for review

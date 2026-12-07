@@ -6,6 +6,7 @@ import { Crumbs } from '@/components/public/Crumbs';
 import { SectionMarker } from '@/components/public/SectionMarker';
 import { BatchTable } from '@/components/public/BatchTable';
 import { Icon } from '@/components/public/Icon';
+import { Split } from '@/components/public/Split';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('neet', '/neet');
@@ -21,7 +22,7 @@ export default async function Neet() {
       <section className="page-head neet-head">
         <div className="container">
           <SectionMarker label="Medical entrance" />
-          <h1>NEET Preparation</h1>
+          <Split as="h1" text="NEET Preparation" />
           <p className="lede">A separate batch for students preparing for the National Eligibility cum Entrance Test, with the teaching centred on Biology.</p>
           <div className="btn-row neet-actions">
             <a className="btn" href={wa ?? '/contact?programme=neet#enquiry'} data-track="whatsapp_click" {...(wa ? { target: '_blank', rel: 'noopener' } : {})}><Icon name="whatsapp" />NEET enquiry on WhatsApp</a>
@@ -49,7 +50,7 @@ export default async function Neet() {
         <div className="container split">
           <div className="split-head">
             <SectionMarker n="02" label="Taught by" />
-            <h2 id="neet-teacher">Arijit Ganguly Sir</h2>
+            <h2 id="neet-teacher">Arijit Ganguly</h2>
           </div>
           <div>
             <ul className="neet-creds">
@@ -58,7 +59,7 @@ export default async function Neet() {
               <li><strong>B.Ed.</strong> · BSAEU (formerly WBUTTEPA)</li>
               <li><strong>{site.experience.years} years</strong> of teaching experience</li>
             </ul>
-            <p className="more"><Link className="link-arrow" href="/about"><span>About Sir</span></Link></p>
+            <p className="more"><Link className="link-arrow" href="/about"><span>About Arijit Ganguly</span></Link></p>
           </div>
         </div>
       </section>
@@ -67,7 +68,7 @@ export default async function Neet() {
         <div className="container cta-grid">
           <div>
             <h2 id="neet-cta">Ask about the NEET batch</h2>
-            <p>Share the student’s current class and the year they plan to appear for NEET. Sir will reply with batch timings and availability.</p>
+            <p>Share the student’s current class and the year they plan to appear for NEET. He will reply with batch timings and availability.</p>
           </div>
           <div className="cta-actions">
             <div className="btn-row">

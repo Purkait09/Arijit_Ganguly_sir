@@ -1,6 +1,7 @@
 import { SectionMarker } from './SectionMarker';
 import { Photo } from './Photo';
 import type { Site } from '@/lib/public-data';
+import { Split } from './Split';
 
 export function Approach({ site, n, detailed = false, showPhoto = true }: { site: Site; n: string; detailed?: boolean; showPhoto?: boolean }) {
   const { approach, todo, photos } = site;
@@ -9,9 +10,9 @@ export function Approach({ site, n, detailed = false, showPhoto = true }: { site
       <div className="container split">
         <div className="split-head">
           <SectionMarker n={n} label="Teaching approach" />
-          <h2 id="approach-title">{approach.headline}</h2>
+          <Split as="h2" id="approach-title" text={approach.headline} />
           <p>{approach.intro}</p>
-          {!approach.confirmedBySir && todo && <p><span className="todo">Draft wording, to be confirmed by Sir</span></p>}
+          {!approach.confirmedBySir && todo && <p><span className="todo">Draft wording, to be confirmed by Arijit Ganguly</span></p>}
           {showPhoto && <Photo media={photos.notes} ratio="4-3" placeholder="Photograph of handwritten notes or teaching material" sizes="24rem" todo={todo} />}
         </div>
         <ol className="steps" data-reveal>

@@ -2,7 +2,7 @@ import { getFaqs, getSite, getTestimonials } from '@/lib/public-data';
 import { pageMetadata } from '@/lib/seo/meta';
 import { HeroStage } from '@/components/public/HeroStage';
 import { Experience } from '@/components/public/Experience';
-import { ProgrammesIndex } from '@/components/public/ProgrammesIndex';
+import { ProgrammeScroller } from '@/components/public/ProgrammeScroller';
 import { Approach } from '@/components/public/Approach';
 import { Credentials } from '@/components/public/Credentials';
 import { Testimonials } from '@/components/public/Testimonials';
@@ -21,7 +21,7 @@ export default async function Home() {
     <>
       <HeroStage site={site} />
       <Experience years={site.experience.years} headline={site.experience.headline} statement={site.experience.statement} />
-      <ProgrammesIndex site={site} n={next()} />
+      <ProgrammeScroller site={site} n={next()} />
       {site.approachVisible && <Approach site={site} n={next()} />}
       <Credentials site={site} n={next()} showIntro />
       {testimonials.length > 0 && <Testimonials items={testimonials} n={next()} />}

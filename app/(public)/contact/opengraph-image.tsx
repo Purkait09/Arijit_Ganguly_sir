@@ -1,6 +1,6 @@
 import { ogCard, ogSize } from '@/lib/og/card';
 
-export const alt = 'Arijit Ganguly Sir — Enquire about classes';
+export const alt = 'Arijit Ganguly — Enquire about classes';
 export const size = ogSize;
 export const contentType = 'image/png';
 

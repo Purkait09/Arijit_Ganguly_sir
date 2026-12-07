@@ -51,7 +51,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
-  applicationName: 'Arijit Ganguly Sir',
+  applicationName: 'Arijit Ganguly',
   formatDetection: { telephone: false },
   robots: process.env.APP_ENV === 'production' ? undefined : { index: false, follow: false },
 };
@@ -60,7 +60,7 @@ export const viewport: Viewport = { themeColor: '#f5f1e8', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmSans.variable} ${notoBengali.variable} ${geistMono.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmSans.variable} ${notoBengali.variable} ${geistMono.variable}`}>
       <body id="top">{children}</body>
     </html>
   );

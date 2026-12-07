@@ -1,5 +1,6 @@
 import { SectionMarker } from './SectionMarker';
 import type { Site } from '@/lib/public-data';
+import { Split } from './Split';
 
 export function Credentials({ site, n, showPending = false, heading, showIntro = false }: { site: Site; n: string; showPending?: boolean; heading?: string; showIntro?: boolean }) {
   const { credentials: cr, todo, experience } = site;
@@ -8,7 +9,7 @@ export function Credentials({ site, n, showPending = false, heading, showIntro =
       <div className="container split">
         <div className="split-head">
           <SectionMarker n={n} label="Credentials" />
-          <h2 id="cred-title">{heading ?? cr.headline}</h2>
+          <Split as="h2" id="cred-title" text={heading ?? cr.headline} />
           {showIntro && <p className="cred-intro">{cr.intro}</p>}
           <p className="cred-years"><span className="serif">{experience.years} years</span> of teaching experience</p>
         </div>

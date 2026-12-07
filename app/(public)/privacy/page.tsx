@@ -4,6 +4,7 @@ import { pageMetadata } from '@/lib/seo/meta';
 import { Crumbs } from '@/components/public/Crumbs';
 import { SectionMarker } from '@/components/public/SectionMarker';
 import { Todo } from '@/components/public/T';
+import { Split } from '@/components/public/Split';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('privacy', '/privacy');
@@ -16,12 +17,12 @@ export default async function Privacy() {
       <Crumbs items={[{ name: 'Privacy Policy', path: '/privacy' }]} />
       <div className="container">
         <SectionMarker label="Privacy" />
-        <h1>Privacy policy</h1>
+        <Split as="h1" text="Privacy policy" />
         <p className="muted">Notice version {s.privacyNoticeVersion}</p>
         {!s.legalReviewed && todo && <p className="draft-banner"><span className="todo">Draft — to be reviewed by a legal adviser before launch</span></p>}
         <div className="prose">
           <p>
-            This notice explains how {identity.centreName ?? 'Arijit Ganguly Sir’s tuition classes'} (“we”) collects and uses personal
+            This notice explains how {identity.centreName ?? 'Arijit Ganguly’s tuition classes'} (“we”) collects and uses personal
             data through this website, in line with the Digital Personal Data Protection Act, 2023 and the rules made under it.
           </p>
 
@@ -55,7 +56,7 @@ export default async function Privacy() {
 
           <h2>Who can see it</h2>
           <p>
-            Only Arijit Sir and authorised staff, each with access limited to what their role needs. Our website and database are
+            Only Arijit Ganguly and authorised staff, each with access limited to what their role needs. Our website and database are
             hosted by service providers (currently Vercel and Supabase, with data stored in Mumbai, India) who process data only on our
             instructions. We do not sell personal data or share it for advertising.
           </p>

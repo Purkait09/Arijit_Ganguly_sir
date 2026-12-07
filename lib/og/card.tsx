@@ -20,7 +20,7 @@ export async function ogCard({ kicker, title, accent, footer }: { kicker: string
           {accent && <span style={{ fontStyle: 'italic', color: '#A34F40' }}>{accent}</span>}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <span style={{ fontFamily: 'Newsreader', fontSize: 40, color: '#1D3040' }}>Arijit Ganguly Sir</span>
+          <span style={{ fontFamily: 'Newsreader', fontSize: 40, color: '#1D3040' }}>Arijit Ganguly</span>
           <span style={{ fontFamily: 'DM Sans', fontSize: 23, color: '#5E6264', marginTop: 8 }}>{footer ?? 'M.Sc. · B.Ed. · PGD in Software Engineering · 24 years of teaching'}</span>
         </div>
       </div>

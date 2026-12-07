@@ -83,7 +83,7 @@ test('testimonials cannot be published without recorded consent', async ({ page 
   await login(page, 'editor');
   await page.goto('/admin/testimonials');
   const form = page.locator('section.panel').last();
-  await form.getByLabel(/Testimonial/).fill('Sir explains every step until it makes sense.');
+  await form.getByLabel(/Testimonial/).fill('Arijit Ganguly explains every step until it makes sense.');
   await form.getByLabel('Attribution').fill('A parent');
   await form.getByLabel('Published on the website').check();
   await form.getByRole('button', { name: 'Add' }).click();
