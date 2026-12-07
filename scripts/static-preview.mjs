@@ -71,7 +71,7 @@ async function saveOgImages(html, file) {
 }
 
 function rewrite(html, file, livePages) {
-  html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (m) => (m.includes('application/ld+json') ? m : ''));
+  html = html.replace(/<script\b([^>]*)>[\s\S]*?<\/script>/gi, (m, attrs) => (/type="application\/ld\+json"/.test(attrs) ? m : ''));
   html = html.replace(/<link\b[^>]*as="script"[^>]*\/?>/gi, '');
   if (!hosted) html = html.replace(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*\/?>/gi, ''); // fail on file://
 
