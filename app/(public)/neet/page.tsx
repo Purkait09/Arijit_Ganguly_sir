@@ -6,6 +6,7 @@ import { Crumbs } from '@/components/public/Crumbs';
 import { SectionMarker } from '@/components/public/SectionMarker';
 import { BatchTable } from '@/components/public/BatchTable';
 import { Icon } from '@/components/public/Icon';
+import { PageHero } from '@/components/public/PageHero';
 import { Split } from '@/components/public/Split';
 
 export const revalidate = 3600;
@@ -19,17 +20,13 @@ export default async function Neet() {
   return (
     <>
       <Crumbs items={[{ name: 'NEET Preparation', path: '/neet' }]} />
-      <section className="page-head neet-head">
-        <div className="container">
-          <SectionMarker label="Medical entrance" />
-          <Split as="h1" text="NEET Preparation" />
-          <p className="lede">A separate batch for students preparing for the National Eligibility cum Entrance Test, with the teaching centred on Biology.</p>
-          <div className="btn-row neet-actions">
-            <a className="btn" href={wa ?? '/contact?programme=neet#enquiry'} data-track="whatsapp_click" {...(wa ? { target: '_blank', rel: 'noopener' } : {})}><Icon name="whatsapp" />NEET enquiry on WhatsApp</a>
-            {tel && <a className="btn btn-outline" href={tel} data-track="phone_click"><Icon name="phone" />Call {site.contact.phone}</a>}
-          </div>
+      <PageHero label="Medical entrance" title="NEET Preparation" form="helix"
+        intro="A separate batch for students preparing for the National Eligibility cum Entrance Test, with the teaching centred on Biology.">
+        <div className="btn-row">
+          <a className="btn" href={wa ?? '/contact?programme=neet#enquiry'} data-track="whatsapp_click" {...(wa ? { target: '_blank', rel: 'noopener' } : {})}><Icon name="whatsapp" />NEET enquiry on WhatsApp</a>
+          {tel && <a className="btn btn-outline" href={tel} data-track="phone_click"><Icon name="phone" />Call {site.contact.phone}</a>}
         </div>
-      </section>
+      </PageHero>
 
       <section className="section" aria-labelledby="neet-about">
         <div className="container split">
@@ -67,7 +64,7 @@ export default async function Neet() {
       <section className="band cta" aria-labelledby="neet-cta">
         <div className="container cta-grid">
           <div>
-            <h2 id="neet-cta">Ask about the NEET batch</h2>
+            <Split as="h2" id="neet-cta" text="Ask about the NEET batch" />
             <p>Share the student’s current class and the year they plan to appear for NEET. He will reply with batch timings and availability.</p>
           </div>
           <div className="cta-actions">

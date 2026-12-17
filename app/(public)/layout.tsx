@@ -1,3 +1,4 @@
+import '@/styles/public-tokens.css';
 import '@/styles/public.css';
 import Link from 'next/link';
 import { getSite } from '@/lib/public-data';

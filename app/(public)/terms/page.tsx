@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { getSite } from '@/lib/public-data';
 import { pageMetadata } from '@/lib/seo/meta';
 import { Crumbs } from '@/components/public/Crumbs';
-import { SectionMarker } from '@/components/public/SectionMarker';
-import { Split } from '@/components/public/Split';
+import { PageHero } from '@/components/public/PageHero';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('terms', '/terms');
@@ -11,11 +10,11 @@ export const generateMetadata = () => pageMetadata('terms', '/terms');
 export default async function Terms() {
   const site = await getSite();
   return (
-    <section className="doc">
+    <>
       <Crumbs items={[{ name: 'Terms and Conditions', path: '/terms' }]} />
+      <PageHero label="Terms" title="Terms and conditions" form="orbit" />
+      <section className="doc">
       <div className="container">
-        <SectionMarker label="Terms" />
-        <Split as="h1" text="Terms and conditions" />
         {!site.settings.legalReviewed && site.todo && <p className="draft-banner"><span className="todo">Draft — to be reviewed by a legal adviser before launch</span></p>}
         <div className="prose">
           <h2>About this website</h2>
@@ -46,5 +45,6 @@ export default async function Terms() {
         </div>
       </div>
     </section>
+    </>
   );
 }

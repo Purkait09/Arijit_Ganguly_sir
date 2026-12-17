@@ -2,11 +2,10 @@ import { notFound } from 'next/navigation';
 import { getSite } from '@/lib/public-data';
 import { pageMetadata } from '@/lib/seo/meta';
 import { Crumbs } from '@/components/public/Crumbs';
-import { SectionMarker } from '@/components/public/SectionMarker';
 import { Approach } from '@/components/public/Approach';
 import { Photo } from '@/components/public/Photo';
 import { EnquiryCTA } from '@/components/public/EnquiryCTA';
-import { Split } from '@/components/public/Split';
+import { PageHero } from '@/components/public/PageHero';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('approach', '/teaching-approach');
@@ -23,16 +22,12 @@ export default async function TeachingApproach() {
   return (
     <>
       <Crumbs items={[{ name: 'Teaching Approach', path: '/teaching-approach' }]} />
-      <section className="ap-head">
-        <div className="container ap-grid">
-          <div>
-            <SectionMarker n="01" label="Teaching approach" />
-            <Split as="h1" text="Understand the idea, then practise it." />
-            <p className="lede">{approach.intro}</p>
-          </div>
-          <Photo media={photos.classroom} ratio="4-3" priority placeholder="Photograph of the actual classroom or teaching space" todo={todo} />
-        </div>
-      </section>
+      <PageHero n="01" label="Teaching approach" title="Understand the idea, then practise it." intro={approach.intro} form="field" />
+      {(photos.classroom || todo) && (
+        <section className="ap-photo">
+          <div className="container"><Photo media={photos.classroom} ratio="3-2" priority placeholder="Photograph of the actual classroom or teaching space" todo={todo} sizes="(min-width: 900px) 60vw, 100vw" /></div>
+        </section>
+      )}
       <Approach site={site} n="02" detailed showPhoto={false} />
       {gallery.length > 0 && (
         <section className="section band-quiet" aria-label="From the classroom">

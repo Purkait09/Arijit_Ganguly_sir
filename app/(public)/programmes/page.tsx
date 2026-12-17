@@ -7,7 +7,7 @@ import { SectionMarker } from '@/components/public/SectionMarker';
 import { BatchTable } from '@/components/public/BatchTable';
 import { EnquiryCTA } from '@/components/public/EnquiryCTA';
 import { Icon } from '@/components/public/Icon';
-import { Split } from '@/components/public/Split';
+import { PageHero } from '@/components/public/PageHero';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('classes', '/programmes');
@@ -30,16 +30,11 @@ export default async function Programmes() {
   return (
     <>
       <Crumbs items={[{ name: 'Academic Programmes', path: '/programmes' }]} />
-      <section className="page-head">
-        <div className="container">
-          <SectionMarker label="Academic programmes" />
-          <Split as="h1" text={site.programmes.pageHeadline} />
-          <p className="lede">{site.programmes.pageIntro}</p>
-          <ol className="jump" aria-label="Programmes on this page">
-            {items.map((p, i) => <li key={p.id}><a href={p.id === 'neet' ? '#neet' : `#${p.id}`}><span className="prog-n">0{i + 1}</span>{p.title}</a></li>)}
-          </ol>
-        </div>
-      </section>
+      <PageHero label="Academic programmes" title={site.programmes.pageHeadline} intro={site.programmes.pageIntro} form="field">
+        <ol className="jump" aria-label="Programmes on this page">
+          {items.map((p, i) => <li key={p.id}><a href={p.id === 'neet' ? '#neet' : `#${p.id}`}><span className="prog-n">0{i + 1}</span>{p.title}</a></li>)}
+        </ol>
+      </PageHero>
 
       <section className="section" id="school-programmes" aria-labelledby="school-title">
         <div className="container split">

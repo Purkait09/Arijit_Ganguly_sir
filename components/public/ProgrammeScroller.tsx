@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { SectionMarker } from './SectionMarker';
 import { Split } from './Split';
+import { Form, PROGRAMME_FORM } from './Forms';
 import { NEET_ENQUIRY, programmeEnquiry, whatsappHref } from '@/lib/links';
 import type { Site } from '@/lib/public-data';
 
@@ -20,7 +21,7 @@ export function ProgrammeScroller({ site, n }: { site: Site; n: string }) {
   const enquiry = (p: (typeof list)[number]) =>
     whatsappHref(wa, p.id === 'neet' ? NEET_ENQUIRY : programmeEnquiry(`${p.title} (${p.subjects.join(', ')})`)) ?? '/contact#enquiry';
   return (
-    <section className="section pscroll" aria-labelledby="prog-title" data-pscroll style={{ '--count': list.length } as CSSProperties}>
+    <section className="section pscroll" aria-labelledby="prog-title" data-pscroll data-active="0" style={{ '--count': list.length } as CSSProperties}>
       <div className="container section-head">
         <div>
           <SectionMarker n={n} label="Academic programmes" />
@@ -52,6 +53,9 @@ export function ProgrammeScroller({ site, n }: { site: Site; n: string }) {
               </li>
             ))}
           </ol>
+          <div className="pscroll-forms" aria-hidden="true">
+            {list.map((p, i) => <Form key={p.id} kind={PROGRAMME_FORM[p.id] ?? 'orbit'} className={`pscroll-form pf-${i}`} speed={0.9} />)}
+          </div>
           <div className="pscroll-meter" aria-hidden="true"><span /></div>
         </div>
       </div>

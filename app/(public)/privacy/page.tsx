@@ -2,9 +2,8 @@ import Link from 'next/link';
 import { getSite } from '@/lib/public-data';
 import { pageMetadata } from '@/lib/seo/meta';
 import { Crumbs } from '@/components/public/Crumbs';
-import { SectionMarker } from '@/components/public/SectionMarker';
 import { Todo } from '@/components/public/T';
-import { Split } from '@/components/public/Split';
+import { PageHero } from '@/components/public/PageHero';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('privacy', '/privacy');
@@ -13,11 +12,11 @@ export default async function Privacy() {
   const site = await getSite();
   const { settings: s, contact: c, todo, identity } = site;
   return (
-    <section className="doc">
+    <>
       <Crumbs items={[{ name: 'Privacy Policy', path: '/privacy' }]} />
+      <PageHero label="Privacy" title="Privacy policy" form="lattice" />
+      <section className="doc">
       <div className="container">
-        <SectionMarker label="Privacy" />
-        <Split as="h1" text="Privacy policy" />
         <p className="muted">Notice version {s.privacyNoticeVersion}</p>
         {!s.legalReviewed && todo && <p className="draft-banner"><span className="todo">Draft — to be reviewed by a legal adviser before launch</span></p>}
         <div className="prose">
@@ -97,5 +96,6 @@ export default async function Privacy() {
         </div>
       </div>
     </section>
+    </>
   );
 }

@@ -3,10 +3,20 @@ import localFont from 'next/font/local';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 
+// Public website: Inter Tight (OFL), one variable file for every weight. Preloaded.
+const interTight = localFont({
+  src: [{ path: './fonts/inter-tight-latin-wght-normal.woff2', style: 'normal', weight: '100 900' }],
+  variable: '--font-inter-tight',
+  display: 'swap',
+  fallback: ['Helvetica Neue', 'Arial', 'system-ui', 'sans-serif'],
+});
+
+// Newsreader and DM Sans are used by the admin panel only, so they are not preloaded.
 const newsreader = localFont({
   src: [{ path: './fonts/newsreader-latin-wght-normal.woff2', style: 'normal', weight: '200 800' }],
   variable: '--font-newsreader',
   display: 'swap',
+  preload: false,
   fallback: ['Iowan Old Style', 'Palatino Linotype', 'Georgia', 'serif'],
 });
 // Italic is used only for accents; it is not preloaded so it never competes with first paint.
@@ -19,9 +29,8 @@ const newsreaderItalic = localFont({
 const dmSans = localFont({
   src: [{ path: './fonts/dm-sans-latin-wght-normal.woff2', style: 'normal', weight: '100 1000' }],
   variable: '--font-dmsans',
-  // Body text: never re-paint late. On a slow first visit the metric-matched system fallback stays;
-  // the (preloaded) font is used whenever it arrives within the first ~100 ms, and on every later visit.
-  display: 'optional',
+  display: 'swap',
+  preload: false,
   fallback: ['system-ui', 'Segoe UI', 'sans-serif'],
 });
 
@@ -56,11 +65,11 @@ export const metadata: Metadata = {
   robots: process.env.APP_ENV === 'production' ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#f5f1e8', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#f3f2ee', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmSans.variable} ${notoBengali.variable} ${geistMono.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${interTight.variable} ${newsreader.variable} ${newsreaderItalic.variable} ${dmSans.variable} ${notoBengali.variable} ${geistMono.variable}`}>
       <body id="top">{children}</body>
     </html>
   );

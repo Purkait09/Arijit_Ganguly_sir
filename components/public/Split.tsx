@@ -1,6 +1,6 @@
 import type { CSSProperties, JSX } from 'react';
 
-type Part = { text: string; em?: boolean };
+type Part = { text: string; em?: boolean; className?: string };
 
 /**
  * A heading whose letters rise into place when it scrolls into view (see public/motion.js).
@@ -30,7 +30,7 @@ export function Split({ as = 'h2', text, parts, id, className }: {
     <Tag id={id} className={['lsplit', className].filter(Boolean).join(' ')} aria-label={label} data-split>
       <span aria-hidden="true">
         {list.map((p, pi) => (
-          <span key={pi}>
+          <span key={pi} className={p.className}>
             {pi > 0 && ' '}
             {p.em ? <em>{render(p.text)}</em> : render(p.text)}
           </span>

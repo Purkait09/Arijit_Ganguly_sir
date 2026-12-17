@@ -3,6 +3,7 @@ import { pageMetadata } from '@/lib/seo/meta';
 import { Crumbs } from '@/components/public/Crumbs';
 import { FaqList } from '@/components/public/FaqList';
 import { EnquiryCTA } from '@/components/public/EnquiryCTA';
+import { PageHero } from '@/components/public/PageHero';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('faq', '/faq');
@@ -12,7 +13,8 @@ export default async function Faq() {
   return (
     <>
       <Crumbs items={[{ name: 'FAQs', path: '/faq' }]} />
-      <div className="faq-page"><FaqList items={faqs} n="01" headingLevel={1} todo={site.todo} /></div>
+      <PageHero label="Questions" title="Frequently asked questions" form="lattice" intro="If your question isn’t answered here, please get in touch directly." />
+      <FaqList items={faqs} n="01" heading="All questions" bare todo={site.todo} />
       <EnquiryCTA site={site} />
     </>
   );

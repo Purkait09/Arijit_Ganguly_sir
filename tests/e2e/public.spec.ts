@@ -169,7 +169,7 @@ test('the address is identical in the footer and on the contact page', async ({ 
 
 test('the portrait is the real photograph and loads', async ({ page }) => {
   await page.goto('/');
-  const img = page.locator('.cover--portrait img');
+  const img = page.locator('.exp-photo img');
   await expect(img).toHaveAttribute('alt', 'Arijit Ganguly');
   expect(await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
 });
@@ -178,8 +178,8 @@ test('navigation, hero and closing actions use the approved labels', async ({ pa
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' }).first();
   for (const l of ['Home', 'About', 'Programmes', 'NEET Preparation', 'Teaching Approach', 'Contact']) await expect(nav.getByRole('link', { name: l, exact: true })).toBeVisible();
-  await expect(page.locator('.stage').getByRole('link', { name: 'Explore Academic Programmes' })).toHaveAttribute('href', '/programmes');
-  await expect(page.locator('.stage').getByRole('link', { name: 'Meet Arijit Ganguly' })).toHaveAttribute('href', '/about');
+  await expect(page.locator('.hh').getByRole('link', { name: 'Explore Academic Programmes' })).toHaveAttribute('href', '/programmes');
+  await expect(page.locator('.hh').getByRole('link', { name: 'Meet Arijit Ganguly' })).toHaveAttribute('href', '/about');
   await expect(page.locator('.cta').getByRole('link', { name: 'Contact Arijit Ganguly' })).toHaveAttribute('href', '/contact');
   await expect(page.getByRole('heading', { name: '24 years in the classroom. A commitment to understanding.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Academic guidance across different stages of education.' })).toBeVisible();
@@ -206,23 +206,39 @@ test('Get Directions opens Google Maps for the written address (no invented coor
   await expect(page.locator('footer').getByRole('link', { name: /Get directions/ })).toHaveAttribute('href', href!);
 });
 
-for (const device of ['iPhone 13', 'iPad Mini']) test(`on ${device}, all programme cards can be swiped through horizontally`, async ({ browser }) => {
+test('the five subject forms are drawn in the hero and animate only when motion is allowed', async ({ browser }) => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    const ctx = await browser.newContext({ reducedMotion });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const forms = page.locator('.hh [data-form]');
+    await expect(forms).toHaveCount(5);
+    expect(await forms.evaluateAll((f) => f.map((x) => x.getAttribute('data-form')).sort())).toEqual(['field', 'graph', 'helix', 'lattice', 'orbit']);
+    for (const f of await forms.all()) expect(await f.getAttribute('aria-hidden')).toBe('true');
+    const electron = page.locator('.hh [data-form="orbit"] [data-orbit]').first();
+    const a = await electron.getAttribute('cx');
+    await page.waitForTimeout(700);
+    const b = await electron.getAttribute('cx');
+    if (reducedMotion === 'reduce') expect(b, 'static under reduced motion').toBe(a);
+    else expect(b, 'animates when motion is allowed').not.toBe(a);
+    await ctx.close();
+  }
+});
+
+test('the phone menu opens full screen, lists every page and closes again', async ({ browser }) => {
   const { devices } = await import('@playwright/test');
-  const ctx = await browser.newContext({ ...devices[device] });
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] });
   const page = await ctx.newPage();
   await page.goto('/');
-  const fan = page.locator('.fan');
-  const visible = await fan.evaluate((f) => [...f.children].filter((c) => getComputedStyle(c).display !== 'none').length);
-  expect(visible).toBe(5);                                             // portrait + all four programmes
-  expect(await fan.evaluate((f) => f.scrollWidth > f.clientWidth)).toBe(true);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); // page itself doesn't scroll sideways
-  const box = (await fan.boundingBox())!;
-  const y = Math.round(box.y + box.height / 2);
-  const cdp = await ctx.newCDPSession(page);
-  const touch = (type: string, x?: number) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] } as never);
-  await touch('touchStart', 330);
-  for (let x = 320; x >= 40; x -= 20) { await touch('touchMove', x); await page.waitForTimeout(16); }
-  await touch('touchEnd');
-  await expect.poll(() => fan.evaluate((f) => f.scrollLeft)).toBeGreaterThan(100);
+  const menu = page.locator('.hdr-mobile');
+  await menu.locator('summary').click();
+  const panel = menu.locator('.hdr-panel');
+  await expect(panel).toBeVisible();
+  const box = (await panel.boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(389);
+  for (const l of ['Home', 'About', 'Programmes', 'NEET Preparation', 'Contact']) await expect(panel.getByRole('link', { name: new RegExp(`${l}$`) }).first()).toBeVisible();
+  await menu.locator('summary').click();
+  await expect(panel).toBeHidden();
+  await panel.evaluate(() => undefined);
   await ctx.close();
 });

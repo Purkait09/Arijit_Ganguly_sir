@@ -1,0 +1,72 @@
+/* ─────────────────────────────────────────────────────────────
+   Public website tokens — "off-white mono".
+   Scoped to .public-shell, so the admin panel keeps styles/tokens.css.
+   The shared token names are re-pointed here, so global.css components
+   (buttons, splits, prose) pick up the new look without duplication.
+
+   Contrast on --bg (#F3F2EE):
+     --ink #111111 ............ 17.6:1
+     --ink-muted #5B5B57 ......  6.1:1
+     --terracotta #C2360A .....  4.9:1  small accent text
+     --accent #FF4D1A .........  3.0:1  shapes, dots and large marks only (never body text)
+   ───────────────────────────────────────────────────────────── */
+.public-shell {
+  --bg: #f3f2ee;
+  --bg-2: #e8e7e2;
+  --surface: #fbfaf7;
+  --night: #0e0e0e;
+  --night-ink: #edebe6;
+  --night-muted: #a3a29c;
+  --line: rgb(17 17 17 / 0.13);
+  --line-strong: rgb(17 17 17 / 0.3);
+  --line-night: rgb(237 235 230 / 0.16);
+  --accent: #ff4d1a;
+  --danger: #b42318;
+
+  /* Shared names, re-pointed */
+  --paper: var(--bg);
+  --paper-deep: var(--bg-2);
+  --slate: #111111;
+  --slate-deep: #000000;
+  --ink: #111111;
+  --ink-muted: #5b5b57;
+  --terracotta: #c2360a;
+  --sage: #8c8c88;
+  --sage-text: #5b5b57;
+  --on-slate: var(--night-ink);
+  --on-slate-muted: var(--night-muted);
+  --on-slate-accent: #ff8a66;
+  --hairline: var(--line);
+  --hairline-strong: var(--line-strong);
+  --hairline-on-slate: var(--line-night);
+
+  --font-display: var(--font-inter-tight), 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-display);
+  --font-serif-italic: var(--font-display);
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  --text-2xl: clamp(2.125rem, 1.2rem + 3vw, 4.25rem);
+  --text-3xl: clamp(3rem, 1rem + 7.5vw, 8.5rem);
+  --text-display: clamp(3.1rem, 0.6rem + 9.2vw, 10rem);
+
+  --leading-tight: 0.94;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+
+  --section: clamp(4.5rem, 2rem + 8vw, 10rem);
+  --container: 88rem;
+  --measure: 40rem;
+  --gutter: clamp(1rem, 0.3rem + 2.6vw, 2.5rem);
+
+  --radius-btn: 14px;
+  --radius-block: 22px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --hdr-h: 4.5rem;
+  --mobile-bar: 4.75rem;
+}

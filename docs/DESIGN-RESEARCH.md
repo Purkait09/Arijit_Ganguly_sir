@@ -85,3 +85,38 @@ For each site, record:
 6. Photography: crop, colour grade, captions.
 7. Where contact and enquiry actions sit.
 8. One idea to adopt, and one to reject, for this site.
+
+## 6. December 2026 redesign: "off-white mono"
+
+**References studied:** premotio.com, arcmarumo.com and chandebootcamp.com, sent by the site owner. Each was loaded in a real browser and captured down its full length. What was taken from them is a set of principles. No layout, asset or text was copied.
+
+| Principle seen in the references | How it is applied here | Where |
+|---|---|---|
+| One tight grotesk at very large sizes, against very small supporting copy (premotio) | Inter Tight (OFL, self-hosted). Display up to 10rem at -0.055em, with 15 px bold copy blocks beneath | `styles/public-tokens.css`, `.hh` |
+| Headline split across the width: one phrase left, the next right-aligned | "Understanding first." on the left, "Excellence follows." on the right | `HomeHero.tsx` |
+| Near-monochrome palette with one accent (premotio, Arc) | Off-white `#F3F2EE`, near-black `#111`, greys, and signal orange `#FF4D1A` only for dots, marks and hover | tokens |
+| Mono metadata rows and a live clock (Arc) | `[ Academic Tuition ]` · Est. 24 yrs · Dakshineswar · IST clock | hero and footer (`[data-clock]`) |
+| Pill-shaped controls | Floating pill navigation, pill buttons, pill tags and numbered pill markers | `Header.tsx`, `.btn`, `.pills`, `.marker-n` |
+| A scroll-highlighted list (premotio) | The programme index: an arrow follows the scroll, the active title goes dark and its details and drawing appear | `ProgrammeScroller.tsx` |
+| Near-black closing scene and oversized footer wordmark (Arc, Chande) | Closing call to action and footer on `#0E0E0E`, with "Arijit Ganguly" across the full width | `EnquiryCTA.tsx`, `Footer.tsx` |
+
+**The abstract element is original to this site.** Five line drawings are built from the subjects that are taught. Each is rendered as SVG on the server, so it is visible without JavaScript. `public/motion.js` animates each one only while it is on screen and the tab is visible, and never under reduced motion.
+
+| Subject | Drawing |
+|---|---|
+| Physics | orbit |
+| Chemistry | hexagonal lattice |
+| Biology | helix |
+| Mathematics | grid with a parabola and a moving tangent |
+| Computer | node graph inside braces |
+
+**Rules kept:**
+- no gradients, glows or glassmorphism
+- no three-card rows
+- no decorative icons; icons appear only on Call, WhatsApp and map actions
+- no stock or AI imagery; the real portrait only
+- no invented statistics or reviews
+- one accent, under 5% of any screen
+- every animation has a job, and all of them stop under reduced motion
+
+The admin panel keeps the original "Academic Editorial" tokens. The new tokens are scoped to `.public-shell`.
