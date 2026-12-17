@@ -344,7 +344,7 @@ body { background: #f3f2ee; }
 .cta-inner { position: relative; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .cta-kicker { margin-bottom: var(--s-3); }
 .public-shell .cta h2 { font-size: clamp(2.75rem, 0.8rem + 7.4vw, 9rem); line-height: 0.9; letter-spacing: -0.055em; max-width: 9.5em; position: relative; z-index: 1; }
-.cta-form { position: absolute; right: var(--gutter); top: 0; width: clamp(110px, 18vw, 290px); opacity: 0.9; }
+.cta-form { position: absolute; right: var(--gutter); top: 0; width: clamp(110px, 18vw, 290px); }
 .cta-grid { display: grid; gap: var(--s-4); margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line-night); align-items: start; }
 @media (min-width: 900px) { .cta-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .cta-actions { justify-self: end; text-align: right; } .cta-actions .btn-row { justify-content: flex-end; } }
 .cta-grid > div > p:not(.cta-primary), .cta-grid > p { color: var(--night-muted); max-width: 28em; }
