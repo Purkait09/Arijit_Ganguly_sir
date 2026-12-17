@@ -20,7 +20,7 @@ export async function ogCard({ kicker, title, accent, footer }: { kicker: string
         background: '#F3F2EE', padding: '64px 72px', fontFamily: 'Inter Tight', color: '#111111', position: 'relative' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 20, letterSpacing: 2.5, textTransform: 'uppercase', color: '#5B5B57' }}>
           <span>[ {kicker} ]</span>
-          <span>Academic Tuition</span>
+          <span>School · NEET · Undergraduate</span>
         </div>
         <svg width="210" height="210" viewBox="0 0 200 200" style={{ position: 'absolute', right: 72, top: 120 }}>
           <g fill="none" stroke="#111111" strokeWidth="1.6">

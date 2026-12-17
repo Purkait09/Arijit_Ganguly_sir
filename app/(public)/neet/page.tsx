@@ -7,7 +7,7 @@ import { SectionMarker } from '@/components/public/SectionMarker';
 import { BatchTable } from '@/components/public/BatchTable';
 import { Icon } from '@/components/public/Icon';
 import { PageHero } from '@/components/public/PageHero';
-import { Split } from '@/components/public/Split';
+import { EnquiryCTA } from '@/components/public/EnquiryCTA';
 
 export const revalidate = 3600;
 export const generateMetadata = () => pageMetadata('neet', '/neet');
@@ -61,21 +61,10 @@ export default async function Neet() {
         </div>
       </section>
 
-      <section className="band cta" aria-labelledby="neet-cta">
-        <div className="container cta-grid">
-          <div>
-            <Split as="h2" id="neet-cta" text="Ask about the NEET batch" />
-            <p>Share the student’s current class and the year they plan to appear for NEET. He will reply with batch timings and availability.</p>
-          </div>
-          <div className="cta-actions">
-            <div className="btn-row">
-              <a className="btn" href={wa ?? '/contact?programme=neet#enquiry'} data-track="whatsapp_click" {...(wa ? { target: '_blank', rel: 'noopener' } : {})}><Icon name="whatsapp" />WhatsApp</a>
-              {tel && <a className="btn btn-outline" href={tel} data-track="phone_click"><Icon name="phone" />Call Now</a>}
-            </div>
-            <Link className="link-quiet more-link" href="/contact?programme=neet#enquiry">Or send a written enquiry →</Link>
-          </div>
-        </div>
-      </section>
+      <EnquiryCTA site={site} title="Ask about the NEET batch" form="helix" message={NEET_ENQUIRY}
+        body="Share the student’s current class and the year they plan to appear for NEET. He will reply with batch timings and availability."
+        primaryHref="/contact?programme=neet#enquiry" primaryLabel="Send a NEET enquiry" />
+
     </>
   );
 }

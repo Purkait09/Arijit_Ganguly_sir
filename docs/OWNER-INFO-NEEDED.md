@@ -13,7 +13,7 @@ Everything in this list shows as a "To confirm" placeholder in development and s
 - [ ] Batch days and timings, start dates and current availability
 - [ ] Fee structure, or "shared on enquiry"
 - [ ] Trial class policy
-- [ ] Confirmed answers to the FAQs (questions are listed in the brief)
+- [ ] Review the 7 starter FAQs (Admin → FAQs). They were written only from facts already confirmed (programmes, subjects, NEET batch, college tuition, address, phone, how enquiries work); fees, timings and boards are answered "shared on enquiry". Edit, add or unpublish any of them; the starter set is never re-inserted once FAQs exist (`db/migrations/0004_default_faqs.sql`).
 - [ ] Approval of the **teaching approach** wording (Content → Teaching approach → tick "confirmed"). **Until then, the section and the Teaching Approach page are hidden on the live site.**
 
 ## Centre and contact (Admin → Content → Centre identity / Contact details)

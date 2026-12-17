@@ -225,20 +225,65 @@ test('the five subject forms are drawn in the hero and animate only when motion 
   }
 });
 
-test('the phone menu opens full screen, lists every page and closes again', async ({ browser }) => {
+for (const device of ['iPhone SE', 'iPhone 13', 'Galaxy S8'] as const) {
+  test(`on ${device}, the header fits and the menu opens full screen above everything`, async ({ browser }) => {
+    const { devices } = await import('@playwright/test');
+    const ctx = await browser.newContext({ ...devices[device] });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const bar = page.locator('.hdr-bar');
+    expect(await bar.evaluate((b) => b.scrollWidth - b.clientWidth), 'header bar does not overflow').toBeLessThanOrEqual(0);
+    const summary = page.locator('.hdr-mobile summary');
+    const s = (await summary.boundingBox())!;
+    expect(s.height, 'Menu button keeps its pill height (label not wrapped)').toBeLessThanOrEqual(46);
+    expect(s.x + s.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await summary.click();
+    const panel = page.locator('.hdr-panel');
+    await expect(panel).toBeVisible();
+    expect((await summary.boundingBox())!.height, 'Close label not wrapped').toBeLessThanOrEqual(46);
+    const { width, height } = page.viewportSize()!;
+    expect((await panel.boundingBox())!.width).toBeGreaterThanOrEqual(width - 1);
+    // Nothing (e.g. the floating Call/WhatsApp pill) covers the bottom of the open menu.
+    expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x!, y!)?.closest('.hdr-panel'), [width / 2, height - 20])).toBe(true);
+    for (const l of ['Home', 'About', 'Programmes', 'NEET Preparation', 'Contact']) await expect(panel.getByRole('link', { name: new RegExp(`${l}$`) }).first()).toBeVisible();
+    await summary.click();
+    await expect(panel).toBeHidden();
+    await expect(page.locator('.mbar')).toBeVisible();
+    await ctx.close();
+  });
+}
+
+test('the 404 page lists the same pages as the navigation', async ({ page }) => {
+  const res = await page.goto('/this-page-does-not-exist');
+  expect(res?.status()).toBe(404);
+  const nav = await page.getByRole('navigation', { name: 'Main' }).first().getByRole('link').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+  const listed = await page.locator('.nf-links a').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+  expect(listed).toEqual([...nav, '/faq']);
+});
+
+test('on a phone, controls outside running text are at least 24×24 px', async ({ browser }) => {
   const { devices } = await import('@playwright/test');
-  const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  const ctx = await browser.newContext({ ...devices['iPhone SE'] });
   const page = await ctx.newPage();
-  await page.goto('/');
-  const menu = page.locator('.hdr-mobile');
-  await menu.locator('summary').click();
-  const panel = menu.locator('.hdr-panel');
-  await expect(panel).toBeVisible();
-  const box = (await panel.boundingBox())!;
-  expect(box.width).toBeGreaterThanOrEqual(389);
-  for (const l of ['Home', 'About', 'Programmes', 'NEET Preparation', 'Contact']) await expect(panel.getByRole('link', { name: new RegExp(`${l}$`) }).first()).toBeVisible();
-  await menu.locator('summary').click();
-  await expect(panel).toBeHidden();
-  await panel.evaluate(() => undefined);
+  for (const p of ['/', '/about', '/programmes', '/neet', '/contact', '/faq']) {
+    await page.goto(p);
+    const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(
+      '.site-header a, .site-header summary, .site-footer a, .mbar a, .crumbs a, .btn, .link-arrow, .jump a, .hh a, .pscroll-title a, .faq summary')]
+      .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && getComputedStyle(e).visibility !== 'hidden' && (r.width < 24 || r.height < 24); })
+      .map((e) => `${(e.textContent ?? '').trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().width)}×${Math.round(e.getBoundingClientRect().height)}`));
+    expect(small, p).toEqual([]);
+  }
   await ctx.close();
+});
+
+test('no section of a public page is left empty', async ({ page }) => {
+  for (const p of ['/', '/about', '/programmes', '/neet', '/faq', '/contact', '/privacy', '/terms']) {
+    await page.goto(p);
+    const empty = await page.evaluate(() => [...document.querySelectorAll('main section')].filter((s) => {
+      const clone = s.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('h1, h2, h3, .marker, .label, svg').forEach((n) => n.remove());
+      return (clone.textContent ?? '').replace(/\s+/g, ' ').trim().length < 20;
+    }).map((s) => s.querySelector('h1, h2')?.textContent?.trim() ?? s.className));
+    expect(empty, p).toEqual([]);
+  }
 });

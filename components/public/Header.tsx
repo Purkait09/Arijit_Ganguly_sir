@@ -12,7 +12,7 @@ export function Header({ tagline, items }: { tagline: string; items: { href: str
       <div className="hdr-bar">
         <Wordmark tagline={tagline} />
         <nav aria-label="Main" className="hdr-nav"><NavLinks variant="desktop" items={items} /></nav>
-        <Link className="btn hdr-cta" href="/contact#enquiry">Enquire<span className="hdr-cta-long"> about classes</span></Link>
+        <Link className="btn hdr-cta" href="/contact#enquiry">Enquire<span className="hdr-cta-long">{'\u00a0'}about classes</span></Link>
         <details className="hdr-mobile">
           <summary aria-label="Menu"><span className="burger" aria-hidden="true" /><span className="hdr-menu-t" aria-hidden="true" /></summary>
           <div className="hdr-panel">

@@ -81,7 +81,7 @@ export default async function Programmes() {
       )}
 
       {ug && (
-        <section className="section band prog-band-ug" id="undergraduate" aria-labelledby="h-ug">
+        <section className="section prog-band-ug" id="undergraduate" aria-labelledby="h-ug">
           <div className="container split">
             <div className="split-head">
               <SectionMarker n="04" label={ug.eyebrow} />

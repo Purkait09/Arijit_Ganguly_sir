@@ -12,7 +12,8 @@ export default async function Terms() {
   return (
     <>
       <Crumbs items={[{ name: 'Terms and Conditions', path: '/terms' }]} />
-      <PageHero label="Terms" title="Terms and conditions" form="orbit" />
+      <PageHero label="Terms" title="Terms and conditions" form="orbit"
+        intro="The terms for using this website and for sending enquiries about tuition classes." />
       <section className="doc">
       <div className="container">
         {!site.settings.legalReviewed && site.todo && <p className="draft-banner"><span className="todo">Draft — to be reviewed by a legal adviser before launch</span></p>}

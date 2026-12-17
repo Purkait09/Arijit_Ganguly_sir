@@ -14,7 +14,8 @@ export default async function Privacy() {
   return (
     <>
       <Crumbs items={[{ name: 'Privacy Policy', path: '/privacy' }]} />
-      <PageHero label="Privacy" title="Privacy policy" form="lattice" />
+      <PageHero label="Privacy" title="Privacy policy" form="lattice"
+        intro="How personal data sent through this website is collected, used and protected, in line with the Digital Personal Data Protection Act, 2023." />
       <section className="doc">
       <div className="container">
         <p className="muted">Notice version {s.privacyNoticeVersion}</p>
@@ -83,10 +84,12 @@ export default async function Privacy() {
           <h2>Contact and grievances</h2>
           <p>
             For any privacy question, request or complaint, contact us
-            {c.email ? <> at <a href={`mailto:${c.email}`}>{c.email}</a></> : <> at <Todo show={todo} label="Privacy contact email" /></>}
-            {c.phone && <> or on {c.phone}</>}. If you are not satisfied with our response, you may complain to the Data Protection Board of India.
+            {c.email && <> at <a href={`mailto:${c.email}`}>{c.email}</a></>}
+            {!c.email && todo && <> at <Todo show label="Privacy contact email" /></>}
+            {c.phone && <>{c.email || todo ? ' or' : ''} on <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></>}.
+            {' '}If you are not satisfied with our response, you may complain to the Data Protection Board of India.
           </p>
-          <p><Todo show={todo} label="Name of the person responsible for grievances" /></p>
+          {todo && <p><Todo show label="Name of the person responsible for grievances" /></p>}
 
           <h2>Security</h2>
           <p>
