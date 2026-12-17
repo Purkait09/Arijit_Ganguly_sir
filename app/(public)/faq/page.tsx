@@ -13,7 +13,7 @@ export default async function Faq() {
   return (
     <>
       <Crumbs items={[{ name: 'FAQs', path: '/faq' }]} />
-      <PageHero label="Questions" title="Frequently asked questions" form="lattice" intro="If your question isn’t answered here, please get in touch directly." />
+      <PageHero label="Questions" title="Frequently asked questions" model="benzene" intro="If your question isn’t answered here, please get in touch directly." />
       <FaqList items={faqs} n="01" heading="All questions" bare todo={site.todo} />
       <EnquiryCTA site={site} />
     </>

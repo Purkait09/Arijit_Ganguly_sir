@@ -35,7 +35,8 @@ export default async function PublicLayout({ children }: { children: React.React
       <MobileBar phone={site.contact.phone} whatsapp={site.contact.whatsapp} />
       <div className="ruler" aria-hidden="true" />
       <Reveal />
-      <script src="/motion.js?v=1" defer data-static-keep />
+      <script src="/motion.js?v=2" defer data-static-keep />
+      <script type="module" src="/models.js?v=1" data-static-keep />
       <Analytics />
       <JsonLd data={siteGraph(site)} />
     </div>

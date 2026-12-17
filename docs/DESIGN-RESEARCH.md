@@ -100,15 +100,26 @@ For each site, record:
 | A scroll-highlighted list (premotio) | The programme index: an arrow follows the scroll, the active title goes dark and its details and drawing appear | `ProgrammeScroller.tsx` |
 | Near-black closing scene and oversized footer wordmark (Arc, Chande) | Closing call to action and footer on `#0E0E0E`, with "Arijit Ganguly" across the full width | `EnquiryCTA.tsx`, `Footer.tsx` |
 
-**The abstract element is original to this site.** Five line drawings are built from the subjects that are taught. Each is rendered as SVG on the server, so it is visible without JavaScript. `public/motion.js` animates each one only while it is on screen and the tab is visible, and never under reduced motion.
+**The abstract element is original to this site: five realistic 3D models** of the subjects that are taught. They replaced the earlier line drawings in December 2026, after the owner found the drawings looked odd on a phone.
 
-| Subject | Drawing |
-|---|---|
-| Physics | orbit |
-| Chemistry | hexagonal lattice |
-| Biology | helix |
-| Mathematics | grid with a parabola and a moving tangent |
-| Computer | node graph inside braces |
+| Subject | Model | Materials |
+|---|---|---|
+| Physics | Atom: nucleus of 6 protons and 6 neutrons, three orbits at 0°/120°/240°, travelling electrons | Orange glossy protons, white ceramic neutrons, chrome orbits, graphite electrons |
+| Chemistry | Benzene, C6H6, ball-and-stick with alternating double bonds | Graphite carbons, ceramic hydrogens, chrome bonds, an orange aromatic ring |
+| Biology | DNA double helix with base pairs | Ceramic and graphite backbones, chrome nodes, a few orange base pairs |
+| Mathematics | Saddle surface z = x² − y² with grid lines and a moving point and normal | Glossy ceramic surface, dark grid, orange point |
+| Computer | Microprocessor: package, 40 pins, 45° traces, glowing die | Black glossy package, chrome pins and traces, orange die |
+
+**How they are made:**
+- All five are procedural three.js geometry (`scripts/models/engine.js`), lit with physically based materials, studio-style environment reflections and a soft contact shadow. Nothing is AI-generated.
+- `npm run build:models` bundles the engine, with three.js 0.187.0, into `public/models-engine.js` (145 KB gzipped).
+- `npm run build:posters` renders the transparent WebP posters in `public/models/` with the same code.
+
+**How they load:**
+- Every model ships as a poster image first.
+- `public/models.js` fetches the engine only after the page has loaded, and upgrades a model to live 3D only when it is near the screen. The live models slowly rotate, follow the scroll, and can be dragged sideways; vertical swipes still scroll the page.
+- The posters stay in place with reduced motion, Save-Data on, low memory (2 GB or less), no WebGL, or JavaScript off.
+- The hero cycles through all five subjects. The programme index shows the model for the active programme.
 
 **Rules kept:**
 - no gradients, glows or glassmorphism
@@ -118,5 +129,6 @@ For each site, record:
 - no invented statistics or reviews
 - one accent, under 5% of any screen
 - every animation has a job, and all of them stop under reduced motion
+- the largest paint on a throttled phone stays under 2.5 s (measured: 0.8 s with the 3D models)
 
 The admin panel keeps the original "Academic Editorial" tokens. The new tokens are scoped to `.public-shell`.

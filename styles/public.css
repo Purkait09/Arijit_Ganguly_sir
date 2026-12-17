@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────
    Public website — "off-white mono" redesign.
    Tokens: styles/public-tokens.css. Shared resets/buttons: styles/global.css.
-   Order: base · header · footer · shared pieces · forms (drawings) · home ·
+   Order: base · header · footer · shared pieces · 3D models · home ·
           inner pages · forms (inputs) · motion
    Rules: one accent (under 5% of any screen), no gradients, glows, glass,
    card trios or decorative icons. Every motion has a job.
@@ -232,22 +232,42 @@ body { background: #f3f2ee; }
   .mbar svg { width: 1.1rem; height: 1.1rem; }
 }
 
-/* ═════════ Subject forms (drawings) ═════════ */
-.form { display: block; width: 100%; height: auto; overflow: visible; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-.form * { vector-effect: non-scaling-stroke; }
-.form .f-accent { fill: var(--accent); stroke: none; }
-.form .f-dot, .form .f-node { fill: var(--bg); }
-.form .f-faint { opacity: 0.3; }
-.form .f-brace { opacity: 0.55; }
-.form--helix, .form--field { overflow: hidden; }
-.band .form, .site-footer .form { color: var(--night-ink); }
-.band .form .f-dot, .band .form .f-node { fill: var(--night); }
+/* ═════════ 3D subject models ═════════
+   Each figure carries pre-rendered posters; public/models.js may add a live <canvas> on top.
+   cycle (hero): posters cross-fade every 4 s until live 3D takes over; labels follow.
+   swap (programme index): the poster/model of the active programme.                         */
+.model { position: relative; margin: 0; aspect-ratio: 1; pointer-events: none; }
+.model-posters, .model-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.model-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.6s var(--ease); }
+.model .mi-0 { opacity: 1; }
+.model-canvas { display: block; opacity: 0; transition: opacity 0.8s var(--ease); pointer-events: auto; touch-action: pan-y; cursor: grab; }
+.model-canvas:active { cursor: grabbing; }
+.model.is-live .model-canvas { opacity: 1; }
+.model.is-live .model-posters { opacity: 0; transition: opacity 0.8s var(--ease); }
+.model-labels { position: absolute; left: 0; right: 0; bottom: -0.25rem; text-align: center; }
+.model-labels span { position: absolute; left: 0; right: 0; opacity: 0; transition: opacity 0.4s var(--ease); }
+.model-labels .ml-0 { opacity: 1; }
+/* Poster cycle (no live 3D yet, motion allowed) */
 @media (prefers-reduced-motion: no-preference) {
-  /* drawings draw themselves in when they scroll into view */
-  html.motion .form[data-reveal] :is(path, ellipse, line, circle:not(.f-accent)) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease); }
-  html.motion .form[data-reveal].is-visible :is(path, ellipse, line, circle) { stroke-dashoffset: 0; }
-  html.motion .form[data-reveal] { transform: none; }
+  .model--cycle:not(.is-live) .model-img, .model--cycle:not(.is-live) .model-labels span { animation: model-cycle 21s infinite; }
+  .model--cycle:not(.is-live) .mi-1, .model--cycle:not(.is-live) .ml-1 { animation-delay: 4.2s; }
+  .model--cycle:not(.is-live) .mi-2, .model--cycle:not(.is-live) .ml-2 { animation-delay: 8.4s; }
+  .model--cycle:not(.is-live) .mi-3, .model--cycle:not(.is-live) .ml-3 { animation-delay: 12.6s; }
+  .model--cycle:not(.is-live) .mi-4, .model--cycle:not(.is-live) .ml-4 { animation-delay: 16.8s; }
+  /* The first poster is visible from the very first paint (it is the hero's largest image);
+     it only fades out when its turn ends. */
+  .model--cycle:not(.is-live) .mi-0, .model--cycle:not(.is-live) .ml-0 { animation-name: model-cycle-first; }
 }
+@keyframes model-cycle { 0% { opacity: 0; } 3% { opacity: 1; } 20% { opacity: 1; } 23% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes model-cycle-first { 0% { opacity: 1; } 20% { opacity: 1; } 23% { opacity: 0; } 97% { opacity: 0; } 100% { opacity: 1; } }
+/* Live: the label follows the model shown (models.js sets data-i on the figure) */
+.model.is-live .model-labels span { opacity: 0; animation: none; }
+.model.is-live[data-i='0'] .ml-0, .model.is-live[data-i='1'] .ml-1, .model.is-live[data-i='2'] .ml-2,
+.model.is-live[data-i='3'] .ml-3, .model.is-live[data-i='4'] .ml-4 { opacity: 1; }
+/* Swap: show the active programme's poster */
+.model--swap .model-img { opacity: 0; }
+.pscroll[data-active='0'] .model--swap .mi-0, .pscroll[data-active='1'] .model--swap .mi-1,
+.pscroll[data-active='2'] .model--swap .mi-2, .pscroll[data-active='3'] .model--swap .mi-3 { opacity: 1; }
 
 /* ═════════ Home: hero ═════════ */
 .hh {
@@ -256,19 +276,16 @@ body { background: #f3f2ee; }
   padding: var(--s-4) var(--gutter) var(--s-5);
 }
 .hh-meta { display: flex; justify-content: space-between; gap: var(--s-1) var(--s-3); flex-wrap: wrap; }
-.hh-title, .hh-forms { grid-row: 2; grid-column: 1; }
-.public-shell .hh-title { position: relative; z-index: 2; align-self: center; font-size: var(--text-display); line-height: 0.86; letter-spacing: -0.055em; font-weight: 520; }
+.hh-title, .hh-model { grid-row: 2; grid-column: 1; }
+.hh { --hh-fs: var(--text-display); }
+.public-shell .hh-title { position: relative; z-index: 2; pointer-events: none; align-self: center; font-size: var(--hh-fs); line-height: 0.86; letter-spacing: -0.055em; font-weight: 520; }
 .hh-title .hh-l { display: block; max-width: 7em; }
 .hh-title .hh-r { display: block; text-align: right; margin-top: clamp(4.5rem, 2rem + 12vh, 12rem); }
 .public-shell .hh-title em { font-weight: 280; }
-.hh-forms { position: relative; z-index: 1; pointer-events: none; }
-.hh-f { position: absolute; display: block; width: var(--w); }
-.hh-cap { display: block; margin-top: 0.35rem; text-align: center; white-space: nowrap; }
-.hh-f1 { --w: clamp(120px, 15vw, 250px); right: 3%; top: 0; }
-.hh-f2 { --w: clamp(64px, 6.5vw, 115px); left: 44%; top: 41%; }
-.hh-f3 { --w: clamp(90px, 10vw, 170px); left: 1%; bottom: 0; }
-.hh-f4 { --w: clamp(64px, 6.5vw, 115px); left: 20%; top: 47%; }
-.hh-f5 { --w: clamp(76px, 8vw, 140px); right: 16%; top: 42%; }
+/* The centrepiece sits in the space to the right of "Understanding first." and above
+   "Excellence follows." (desktop), or between the two lines (phones). */
+.hh-model { position: relative; z-index: 1; justify-self: end; align-self: start; width: min(30vw, 48vh, 460px); margin-right: 2%; }
+.hh-model .model-labels { left: auto; right: 100%; bottom: 18%; width: 9rem; text-align: right; }
 .hh-foot { display: grid; gap: var(--s-3); align-items: end; padding-top: var(--s-3); border-top: 1px solid var(--line); }
 @media (min-width: 900px) { .hh-foot { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: var(--s-5); } }
 .hh-lede { font-size: var(--text-sm); line-height: 1.45; font-weight: 520; max-width: 30em; }
@@ -279,23 +296,20 @@ body { background: #f3f2ee; }
    lede and buttons all fit above the fold. */
 @media (min-width: 900px) and (max-height: 820px) {
   .hh { gap: var(--s-3); padding-top: var(--s-3); padding-bottom: var(--s-3); }
-  .public-shell .hh-title { font-size: clamp(3rem, 0.5rem + 7vw, 7.5rem); }
+  .hh { --hh-fs: clamp(3rem, 0.5rem + 7vw, 7.5rem); }
   .hh-title .hh-r { margin-top: clamp(3rem, 1rem + 9vh, 7rem); }
   .hh-foot { padding-top: var(--s-2); }
-  .hh-f1 { --w: clamp(110px, 12vw, 200px); }
-  /* The second line sits higher here, so the middle drawings move up and drop their captions. */
-  .hh-cap { display: none; }
-  .hh-f2, .hh-f4, .hh-f5 { top: 33%; }
-  .hh-f3 { bottom: auto; top: 58%; }
+  .hh-model { width: min(26vw, 46vh, 400px); }
 }
 @media (max-width: 899px) {
   .hh { min-height: 0; gap: var(--s-3); padding-top: var(--s-3); }
   .hh-meta-est, .hh-meta-place { display: none; }
   .hh-title .hh-r { margin-top: clamp(7rem, 30vw, 12rem); }
-  .hh-forms { display: flex; justify-content: space-between; align-items: center; gap: 4px; position: relative; align-self: center; height: clamp(90px, 26vw, 150px); }
-  .hh-f { position: relative; inset: auto; width: 17%; }
-  .hh-f1 { width: 24%; }
-  .hh-cap { display: none; }
+  /* Phones: the model sits between the two lines; the second line makes room for it. */
+  .hh { --hh-model: min(72vw, 330px); }
+  .hh-model { justify-self: center; align-self: start; width: var(--hh-model); margin: calc(2 * 0.86 * var(--hh-fs) + 0.5rem) 0 0; }
+  .hh-title .hh-r { margin-top: calc(var(--hh-model) + 3.5rem); }
+  .hh-model .model-labels { left: 0; right: 0; bottom: -1.25rem; width: auto; text-align: center; }
   .hh-note { text-align: left; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -328,7 +342,7 @@ body { background: #f3f2ee; }
 .pscroll-panel { display: grid; gap: var(--s-2); max-width: 30rem; margin-top: var(--s-3); }
 .pscroll-n { display: flex; align-items: center; gap: 0.6rem; }
 .pscroll-summary { color: var(--ink-muted); font-size: var(--text-sm); line-height: 1.5; }
-.pscroll-meter, .pscroll-forms { display: none; }
+.pscroll-meter, .pscroll-model { display: none; }
 
 /* ═════════ Credentials, approach, testimonials, FAQ ═════════ */
 .timeline, .steps { list-style: none; padding: 0; counter-reset: row; }
@@ -370,26 +384,26 @@ body { background: #f3f2ee; }
 .cta-inner { position: relative; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .cta-kicker { margin-bottom: var(--s-3); }
 .public-shell .cta h2 { font-size: clamp(2.75rem, 0.8rem + 7.4vw, 9rem); line-height: 0.9; letter-spacing: -0.055em; max-width: 9.5em; position: relative; z-index: 1; }
-.cta-form { position: absolute; right: var(--gutter); top: 0; width: clamp(110px, 18vw, 290px); }
+.cta-model { position: absolute; right: var(--gutter); top: -1rem; width: clamp(150px, 22vw, 340px); }
 .cta-grid { display: grid; gap: var(--s-4); margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line-night); align-items: start; }
 @media (min-width: 900px) { .cta-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .cta-actions { justify-self: end; text-align: right; } .cta-actions .btn-row { justify-content: flex-end; } }
 .cta-grid > div > p:not(.cta-primary), .cta-grid > p { color: var(--night-muted); max-width: 28em; }
 .cta-primary { margin-bottom: var(--s-2); }
 .more-link { display: inline-block; margin-top: var(--s-2); font-size: var(--text-sm); }
-@media (max-width: 899px) { .cta-form { position: relative; right: auto; width: 96px; margin-bottom: var(--s-3); } }
+@media (max-width: 899px) { .cta-model { position: relative; right: auto; top: 0; width: clamp(140px, 42vw, 200px); margin: 0 0 var(--s-2) -0.5rem; } }
 
 /* ═════════ Inner page hero ═════════ */
 .ph { max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding: clamp(2rem, 1rem + 4vw, 5rem) var(--gutter) clamp(3rem, 2rem + 4vw, 6rem); }
 .ph-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); }
-.ph-head { grid-column: 1 / span 10; grid-row: 1; }
+.ph-head { grid-column: 1 / span 9; grid-row: 1; position: relative; z-index: 1; }
 .public-shell .ph-title { font-size: var(--text-3xl); max-width: 11em; }
-.ph-form { grid-column: 11 / span 2; grid-row: 1; align-self: start; justify-self: end; width: clamp(96px, 14vw, 230px); }
+.ph-model { grid-column: 10 / span 3; grid-row: 1 / span 2; align-self: start; justify-self: end; width: clamp(140px, 20vw, 320px); }
 .ph-intro { grid-column: 6 / span 6; }
 .ph-actions { grid-column: 6 / span 7; }
 .public-shell .ph-phone { display: inline-block; font-size: var(--text-2xl); font-weight: 500; letter-spacing: -0.04em; line-height: 1; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 0.05em; }
 @media (max-width: 899px) {
   .ph-head { grid-column: 1 / -1; grid-row: 2; }
-  .ph-form { grid-column: 9 / -1; grid-row: 1; width: clamp(72px, 22vw, 140px); }
+  .ph-model { grid-column: 8 / -1; grid-row: 1; width: clamp(110px, 34vw, 200px); margin-bottom: calc(-1 * var(--s-4)); }
   .ph-intro, .ph-actions { grid-column: 1 / -1; }
 }
 
@@ -591,10 +605,7 @@ html.motion .pscroll-panel {
   transition: opacity 0.35s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.35s;
 }
 html.motion .is-active .pscroll-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-html.motion .pscroll-forms { display: block; position: absolute; z-index: 0; pointer-events: none; left: 54%; top: 50%; width: clamp(150px, 15vw, 250px); aspect-ratio: 1; transform: translate(-50%, -50%); }
-html.motion .pscroll .pscroll-form { position: absolute; inset: 0; opacity: 0; transform: scale(0.8) rotate(-14deg); transition: opacity 0.5s var(--ease), transform 0.9s var(--ease); }
-html.motion .pscroll[data-active='0'] .pf-0, html.motion .pscroll[data-active='1'] .pf-1,
-html.motion .pscroll[data-active='2'] .pf-2, html.motion .pscroll[data-active='3'] .pf-3 { opacity: 1; transform: none; }
+html.motion .pscroll-model { display: block; position: absolute; z-index: 0; left: 55%; top: 50%; width: clamp(170px, 19vw, 300px); transform: translate(-50%, -50%); }
 html.motion .pscroll-meter { display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--s-3); height: 1px; background: var(--line); }
 html.motion .pscroll-meter span { display: block; height: 2px; margin-top: -0.5px; width: calc(var(--p, 0) * 100%); background: var(--ink); }
 
@@ -603,7 +614,7 @@ html.motion .pscroll-meter span { display: block; height: 2px; margin-top: -0.5p
   .public-shell .pscroll-title { font-size: clamp(2rem, 0.9rem + 6vw, 3.5rem); line-height: 1.02; }
   html.motion .pscroll-panel { grid-column: 1; grid-row: calc(var(--count) + 1); align-self: start; margin-top: var(--s-3); gap: var(--s-2); }
   html.motion .pscroll-panel .btn-row { flex-wrap: nowrap; }
-  html.motion .pscroll-forms { left: auto; right: var(--gutter); top: var(--s-3); width: clamp(64px, 22vw, 130px); transform: none; }
+  html.motion .pscroll-model { left: auto; right: var(--gutter); top: var(--s-2); width: clamp(90px, 28vw, 170px); transform: none; }
 }
 @media (max-width: 767px) {
   /* leave room for the floating Call / WhatsApp pill */

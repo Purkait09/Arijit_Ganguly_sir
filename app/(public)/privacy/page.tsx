@@ -14,7 +14,7 @@ export default async function Privacy() {
   return (
     <>
       <Crumbs items={[{ name: 'Privacy Policy', path: '/privacy' }]} />
-      <PageHero label="Privacy" title="Privacy policy" form="lattice"
+      <PageHero label="Privacy" title="Privacy policy" model="benzene"
         intro="How personal data sent through this website is collected, used and protected, in line with the Digital Personal Data Protection Act, 2023." />
       <section className="doc">
       <div className="container">

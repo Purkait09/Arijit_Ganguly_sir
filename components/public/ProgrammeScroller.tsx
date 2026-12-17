@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { SectionMarker } from './SectionMarker';
 import { Split } from './Split';
-import { Form, PROGRAMME_FORM } from './Forms';
+import { Model, PROGRAMME_MODEL } from './Model';
 import { NEET_ENQUIRY, programmeEnquiry, whatsappHref } from '@/lib/links';
 import type { Site } from '@/lib/public-data';
 
@@ -53,9 +53,7 @@ export function ProgrammeScroller({ site, n }: { site: Site; n: string }) {
               </li>
             ))}
           </ol>
-          <div className="pscroll-forms" aria-hidden="true">
-            {list.map((p, i) => <Form key={p.id} kind={PROGRAMME_FORM[p.id] ?? 'orbit'} className={`pscroll-form pf-${i}`} speed={0.9} />)}
-          </div>
+          <Model kinds={list.map((p) => PROGRAMME_MODEL[p.id] ?? 'atom')} mode="swap" className="pscroll-model" sizes="(min-width: 900px) 18vw, 30vw" />
           <div className="pscroll-meter" aria-hidden="true"><span /></div>
         </div>
       </div>

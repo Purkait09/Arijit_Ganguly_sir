@@ -30,7 +30,7 @@ export default async function Programmes() {
   return (
     <>
       <Crumbs items={[{ name: 'Academic Programmes', path: '/programmes' }]} />
-      <PageHero label="Academic programmes" title={site.programmes.pageHeadline} intro={site.programmes.pageIntro} form="field">
+      <PageHero label="Academic programmes" title={site.programmes.pageHeadline} intro={site.programmes.pageIntro} model="surface">
         <ol className="jump" aria-label="Programmes on this page">
           {items.map((p, i) => <li key={p.id}><a href={p.id === 'neet' ? '#neet' : `#${p.id}`}><span className="prog-n">0{i + 1}</span>{p.title}</a></li>)}
         </ol>

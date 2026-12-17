@@ -20,7 +20,7 @@ export default async function Neet() {
   return (
     <>
       <Crumbs items={[{ name: 'NEET Preparation', path: '/neet' }]} />
-      <PageHero label="Medical entrance" title="NEET Preparation" form="helix"
+      <PageHero label="Medical entrance" title="NEET Preparation" model="dna"
         intro="A separate batch for students preparing for the National Eligibility cum Entrance Test, with the teaching centred on Biology.">
         <div className="btn-row">
           <a className="btn" href={wa ?? '/contact?programme=neet#enquiry'} data-track="whatsapp_click" {...(wa ? { target: '_blank', rel: 'noopener' } : {})}><Icon name="whatsapp" />NEET enquiry on WhatsApp</a>
@@ -61,7 +61,7 @@ export default async function Neet() {
         </div>
       </section>
 
-      <EnquiryCTA site={site} title="Ask about the NEET batch" form="helix" message={NEET_ENQUIRY}
+      <EnquiryCTA site={site} title="Ask about the NEET batch" model="dna" message={NEET_ENQUIRY}
         body="Share the student’s current class and the year they plan to appear for NEET. He will reply with batch timings and availability."
         primaryHref="/contact?programme=neet#enquiry" primaryLabel="Send a NEET enquiry" />
 

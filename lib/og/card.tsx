@@ -6,13 +6,15 @@ export const ogSize = { width: 1200, height: 630 };
 
 /**
  * Original 1200×630 share image in the site's off-white mono style: Inter Tight, near-black type,
- * one signal-orange dot and a line-drawn orbit. No photographs or generated portraits.
+ * one signal-orange dot and the rendered 3D atom. No photographs or generated portraits.
  */
 export async function ogCard({ kicker, title, accent, footer }: { kicker: string; title: string; accent?: string; footer?: string }) {
   const dir = join(process.cwd(), 'app/fonts/og');
-  const [regular, medium] = await Promise.all([
+  const [regular, medium, atomPng] = await Promise.all([
     readFile(join(dir, 'inter-tight-latin-400-normal.woff')), readFile(join(dir, 'inter-tight-latin-500-normal.woff')),
+    readFile(join(process.cwd(), 'public/models/atom.png')), // rendered by scripts/render-posters.mjs
   ]);
+  const atom = `data:image/png;base64,${atomPng.toString('base64')}`;
   const big = (title.length + (accent?.length ?? 0)) > 44;
   return new ImageResponse(
     (
@@ -22,15 +24,8 @@ export async function ogCard({ kicker, title, accent, footer }: { kicker: string
           <span>[ {kicker} ]</span>
           <span>School · NEET · Undergraduate</span>
         </div>
-        <svg width="210" height="210" viewBox="0 0 200 200" style={{ position: 'absolute', right: 72, top: 120 }}>
-          <g fill="none" stroke="#111111" strokeWidth="1.6">
-            <ellipse cx="100" cy="100" rx="82" ry="27" />
-            <ellipse cx="100" cy="100" rx="82" ry="27" transform="rotate(60 100 100)" />
-            <ellipse cx="100" cy="100" rx="82" ry="27" transform="rotate(120 100 100)" />
-            <circle cx="100" cy="100" r="13" />
-          </g>
-          <circle cx="100" cy="100" r="6" fill="#FF4D1A" />
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse, not the browser */}
+        <img src={atom} width={300} height={300} alt="" style={{ position: 'absolute', right: 40, top: 70 }} />
         <div style={{ display: 'flex', flexDirection: 'column', fontWeight: 500, fontSize: big ? 76 : 100, lineHeight: 0.92, letterSpacing: big ? -3 : -4.5, maxWidth: 900 }}>
           <span>{title}</span>
           {accent && <span style={{ fontWeight: 400, color: '#5B5B57' }}>{accent}</span>}

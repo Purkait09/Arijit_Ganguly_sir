@@ -12,7 +12,7 @@ export default async function Terms() {
   return (
     <>
       <Crumbs items={[{ name: 'Terms and Conditions', path: '/terms' }]} />
-      <PageHero label="Terms" title="Terms and conditions" form="orbit"
+      <PageHero label="Terms" title="Terms and conditions" model="atom"
         intro="The terms for using this website and for sending enquiries about tuition classes." />
       <section className="doc">
       <div className="container">

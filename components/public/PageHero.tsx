@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { SectionMarker } from './SectionMarker';
 import { Split } from './Split';
-import { Form, type FormKind } from './Forms';
+import { Model, type ModelKind } from './Model';
 
-/** Opening scene for inner pages: mono label, giant title, the page's subject form, staggered intro. */
-export function PageHero({ label, n, title, intro, form, children }: {
-  label: string; n?: string; title: string; intro?: ReactNode; form: FormKind; children?: ReactNode;
+/** Opening scene for inner pages: mono label, giant title, the page's 3D subject model, staggered intro. */
+export function PageHero({ label, n, title, intro, model, children }: {
+  label: string; n?: string; title: string; intro?: ReactNode; model: ModelKind; children?: ReactNode;
 }) {
   return (
     <section className="ph">
@@ -14,7 +14,7 @@ export function PageHero({ label, n, title, intro, form, children }: {
           <SectionMarker n={n} label={label} />
           <Split as="h1" className="ph-title" text={title} />
         </div>
-        <Form kind={form} className="ph-form" depth={18} />
+        <Model kinds={[model]} className="ph-model" priority sizes="(min-width: 900px) 22vw, 40vw" />
         {intro && <div className="ph-intro"><p className="lede">{intro}</p></div>}
         {children && <div className="ph-actions">{children}</div>}
       </div>

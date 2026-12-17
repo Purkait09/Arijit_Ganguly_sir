@@ -11,6 +11,8 @@
     "build": "node scripts/lint-copy.mjs && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "build:models": "esbuild scripts/models/engine.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=public/models-engine.js",
+    "build:posters": "node scripts/render-posters.mjs",
     "lint:copy": "node scripts/lint-copy.mjs",
     "db:setup": "bash scripts/dev-db.sh",
     "db:migrate": "tsx scripts/migrate.ts",
@@ -46,6 +48,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
+    "three": "0.187.0",
     "tsx": "^4.23.15",
     "typescript": "5.8",
     "vitest": "3.2"

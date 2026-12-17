@@ -77,9 +77,18 @@ function rewrite(html, file, livePages) {
   html = html.replace(/<link\b[^>]*as="script"[^>]*\/?>/gi, '');
   if (!hosted) html = html.replace(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*\/?>/gi, ''); // fail on file://
 
+  // Responsive sets (React writes srcSet / imageSrcSet). The 3D model posters keep both sizes,
+  // with each file made relative and copied; any other set (next/image) is dropped for its src.
+  html = html.replace(/\s(srcset|imagesrcset)="([^"]*)"/gi, (m, attr, val) => {
+    const parts = val.split(',').map((s) => s.trim()).filter(Boolean);
+    if (!parts.every((p) => p.startsWith('/models/'))) return '';
+    return ` ${attr}="${parts.map((p) => { const [u, w] = p.split(/\s+/); const clean = u.slice(1); assets.add(clean); return `${rel(file, clean)} ${w ?? ''}`.trim(); }).join(', ')}"`;
+  });
+
   // Static assets → relative paths.
-  html = html.replace(/(["'(])\/(_next\/static\/[^"')\s]+|images\/[^"')\s]+|icon\.svg[^"')\s]*|apple-icon[^"')\s]*|media\/[^"')\s]+|motion\.js[^"')\s]*)/g, (_m, q, p) => {
+  html = html.replace(/(["'(])\/(_next\/static\/[^"')\s]+|images\/[^"')\s]+|icon\.svg[^"')\s]*|apple-icon[^"')\s]*|media\/[^"')\s]+|motion\.js[^"')\s]*|models\.js[^"')\s]*|models\/[^"')\s]+)/g, (_m, q, p) => {
     let clean = p.split('?')[0].replace(/\\+$/, '');
+    if (clean === 'models.js') assets.add('models-engine.js'); // loaded by models.js on demand
     if (clean.startsWith('apple-icon') && !clean.endsWith('.png')) clean = 'apple-icon.png';
     assets.add(clean);
     return `${q}${rel(file, clean)}`;
@@ -89,7 +98,8 @@ function rewrite(html, file, livePages) {
     assets.add(src);
     return rel(file, src);
   });
-  html = html.replace(/\s(?:srcset|imagesizes)="[^"]*"/g, '');
+  html = html.replace(/\s(srcset|imagesrcset)="([^"]*)"/gi, (m, _a, v) => (/(^|,\s*)(\.\.\/|models\/)/.test(v) ? m : '')); // keep model sets only
+  html = html.replace(/\simagesizes="[^"]*"/gi, (m) => m); // sizes are harmless; kept with their sets
 
   // Internal page links.
   html = html.replace(/href="(\/[a-z-]*)(#[^"]*)?"/g, (m, p, hash = '') => {

@@ -22,7 +22,7 @@ export default async function TeachingApproach() {
   return (
     <>
       <Crumbs items={[{ name: 'Teaching Approach', path: '/teaching-approach' }]} />
-      <PageHero n="01" label="Teaching approach" title="Understand the idea, then practise it." intro={approach.intro} form="field" />
+      <PageHero n="01" label="Teaching approach" title="Understand the idea, then practise it." intro={approach.intro} model="surface" />
       {(photos.classroom || todo) && (
         <section className="ap-photo">
           <div className="container"><Photo media={photos.classroom} ratio="3-2" priority placeholder="Photograph of the actual classroom or teaching space" todo={todo} sizes="(min-width: 900px) 60vw, 100vw" /></div>

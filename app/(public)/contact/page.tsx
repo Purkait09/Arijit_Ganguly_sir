@@ -21,7 +21,7 @@ export default async function Contact() {
   return (
     <>
       <Crumbs items={[{ name: 'Contact & Admissions', path: '/contact' }]} />
-      <PageHero n="01" label="Contact & admissions" title="Get in touch." form="graph"
+      <PageHero n="01" label="Contact & admissions" title="Get in touch." model="chip"
         intro="For enquiries about classes, subjects, NEET preparation and undergraduate tuition, contact Arijit Ganguly using the details below.">
         {c.phone && <a className="ph-phone" href={telHref(c.phone)} data-track="phone_click">{c.phone}</a>}
       </PageHero>

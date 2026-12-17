@@ -206,23 +206,65 @@ test('Get Directions opens Google Maps for the written address (no invented coor
   await expect(page.locator('footer').getByRole('link', { name: /Get directions/ })).toHaveAttribute('href', href!);
 });
 
-test('the five subject forms are drawn in the hero and animate only when motion is allowed', async ({ browser }) => {
+test('the hero 3D centrepiece has posters for all five subjects and goes live when motion is allowed', async ({ browser }) => {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     const ctx = await browser.newContext({ reducedMotion });
     const page = await ctx.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/');
-    const forms = page.locator('.hh [data-form]');
-    await expect(forms).toHaveCount(5);
-    expect(await forms.evaluateAll((f) => f.map((x) => x.getAttribute('data-form')).sort())).toEqual(['field', 'graph', 'helix', 'lattice', 'orbit']);
-    for (const f of await forms.all()) expect(await f.getAttribute('aria-hidden')).toBe('true');
-    const electron = page.locator('.hh [data-form="orbit"] [data-orbit]').first();
-    const a = await electron.getAttribute('cx');
-    await page.waitForTimeout(700);
-    const b = await electron.getAttribute('cx');
-    if (reducedMotion === 'reduce') expect(b, 'static under reduced motion').toBe(a);
-    else expect(b, 'animates when motion is allowed').not.toBe(a);
+    const hero = page.locator('.hh .model');
+    await expect(hero).toHaveCount(1);
+    expect(await hero.getAttribute('aria-hidden')).toBe('true');
+    expect(await hero.getAttribute('data-model')).toBe('atom,benzene,dna,surface,chip');
+    const posters = hero.locator('img');
+    await expect(posters).toHaveCount(5);
+    for (const img of await posters.all()) expect(await img.getAttribute('alt')).toBe('');
+    // the first poster has loaded (no broken images)
+    await expect.poll(() => posters.first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    if (reducedMotion === 'reduce') {
+      await page.waitForTimeout(2500);
+      await expect(page.locator('.model-canvas'), 'no live 3D under reduced motion').toHaveCount(0);
+      await expect(posters.first()).toBeVisible();
+    } else {
+      await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+      const canvas = hero.locator('canvas');
+      // the canvas is not blank, and it moves
+      const shot = () => canvas.screenshot().then((b) => b.toString('base64'));
+      const a = await shot(); await page.waitForTimeout(800); const b = await shot();
+      expect(a, 'the model animates').not.toBe(b);
+      expect(await canvas.evaluate((c: HTMLCanvasElement) => c.width > 0 && c.height > 0)).toBe(true);
+      // it cycles to the next subject and the label follows
+      await expect.poll(() => hero.getAttribute('data-i'), { timeout: 10_000 }).toBe('1');
+      // the 3D engine is only fetched after the page has loaded
+      const timing = await page.evaluate(() => {
+        const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+        const eng = performance.getEntriesByType('resource').find((r) => r.name.includes('models-engine'));
+        return { load: nav.loadEventEnd, engine: eng?.startTime ?? -1 };
+      });
+      expect(timing.engine).toBeGreaterThanOrEqual(timing.load);
+    }
+    expect(errors).toEqual([]);
     await ctx.close();
   }
+});
+
+test('on a phone, dragging a 3D model sideways rotates it without scrolling the page sideways', async ({ browser }) => {
+  const { devices } = await import('@playwright/test');
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const hero = page.locator('.hh .model');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  expect(await hero.locator('canvas').evaluate((c) => getComputedStyle(c).touchAction)).toBe('pan-y');
+  const box = (await hero.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(await page.evaluate(() => scrollX)).toBe(0);
+  await ctx.close();
 });
 
 for (const device of ['iPhone SE', 'iPhone 13', 'Galaxy S8'] as const) {
